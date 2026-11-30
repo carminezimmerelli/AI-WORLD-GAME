@@ -1,0 +1,601 @@
+{
+  "meta": {
+    "workingTitle": "Open Tab",
+    "subtitle": "A game about when to use AI in writing",
+    "draftNotice": "DRAFT: placeholder text written by Claude. The team rewrites all scenario and profile text before the final build.",
+    "intro": "Pick a student. You'll face five writing decisions in about six minutes. Nothing here is graded, and there's no right answer, only what each choice costs."
+  },
+  "axes": [
+    {
+      "id": "voice",
+      "negative": "Make it work",
+      "positive": "Make it yours"
+    },
+    {
+      "id": "exposure",
+      "negative": "Cover yourself",
+      "positive": "Put it on the table"
+    },
+    {
+      "id": "horizon",
+      "negative": "Get through this week",
+      "positive": "Build for later"
+    }
+  ],
+  "characters": [
+    {
+      "id": "inez",
+      "name": "Inez Ward",
+      "tagline": "Fifth-year studio art major",
+      "background": "Inez switched into printmaking from nursing halfway through sophomore year, which is why she's in her fifth year. She thinks in images and can talk about her work for an hour in critique, but she freezes the moment it has to become a paragraph. Her senior thesis show opens in April and needs a 1,500-word artist statement plus a written thesis paper. She has watched image generators scrape the work of artists she follows, and she signed an open letter against it.",
+      "pressure": "She's paying for this fifth year with loans and a print-shop job. There is no sixth year: if the writing slips, she doesn't graduate in May.",
+      "complication": "Using AI for her own words feels like crossing a picket line she helped draw. But she also thinks of the statement as paperwork next to the real work, and she isn't sure that's different from the attitude she's protesting."
+    },
+    {
+      "id": "kendall",
+      "name": "Kendall Price",
+      "tagline": "Two-sport athlete: soccer and lacrosse",
+      "background": "Kendall plays soccer in the fall and lacrosse in the spring, so she has no off-season. She's a communications major who writes most of her papers on her phone, on team buses, between 6 a.m. lifts and evening film sessions. Her drafts are sharp and her conclusions are rushed, because that's when the bus pulls in. Her team group chat trades tips about which AI tools professors can't catch.",
+      "pressure": "Her time comes in 20-minute pieces. Her athletic scholarship requires a 2.5, and an integrity violation means she can't compete.",
+      "complication": "Her teammates use it and her coach says \"use every tool you've got,\" so not using it feels like showing up without cleats. But her best writing happens when she's slow, and she can't tell if AI is covering for time she doesn't have or for skill she's not building."
+    },
+    {
+      "id": "danny",
+      "name": "Danny Kowalski",
+      "tagline": "On probation, aiming for exactly a 2.0",
+      "background": "Danny started in mechanical engineering, failed Calc II twice, and is now an undeclared sophomore on academic probation with a 1.94. He works 25 hours a week at his uncle's auto shop, the one place he feels good at something. He calculates the exact score he needs on every remaining assignment and does that much. He's blunt and funny in texts and thinks \"academic voice\" is a costume he can't get into.",
+      "pressure": "He needs a 2.0 this semester to stay enrolled and keep his financial aid. One zero could sink him. One integrity violation definitely would.",
+      "complication": "AI produces exactly the academic voice he can't fake, in seconds. But nobody has more to lose if he's caught, and the only thing a professor has ever praised was a paragraph he wrote in his own blunt way."
+    },
+    {
+      "id": "claire",
+      "name": "Claire Matthews",
+      "tagline": "4.0 pre-law student and Writing Center tutor",
+      "background": "Claire is a pre-law history major with a 4.0 and a shift at the campus Writing Center. She outlines everything, drafts a week early, and revises five times. She keeps a spreadsheet of every grade she's gotten in college. More and more of the students she tutors show up with AI drafts and ask her to make them \"sound less like AI.\"",
+      "pressure": "Perfectionism. An A- feels like a failure, and her sense of who she is runs through her transcript and her law school applications next fall.",
+      "complication": "She doesn't need AI for speed; the pull is polish. Asking it to critique her drafts at 2 a.m. makes them better every time, and she can no longer tell which sentences are hers. Meanwhile, she's the one who tells other students where the line is."
+    }
+  ],
+  "sharedScenarios": [
+    {
+      "id": "post9",
+      "title": "Post #9",
+      "situation": "It's 10:40 p.m. Your ninth discussion post of the semester is due at 11:59: 250 words responding to a 40-page reading. Each post is worth 1%. The professor replies to maybe two a week.",
+      "twists": {
+        "inez": "The reading is about the history of printmaking. You actually care about it, which makes skimming feel worse.",
+        "kendall": "You're on the bus back from an away game. Your phone is at 18%.",
+        "danny": "Discussion posts are 15% of your grade in this class, and you already took one zero.",
+        "claire": "You read half of it on Sunday. Then your Writing Center shift ran two hours long."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask AI for a summary of the reading, then write the post yourself from that.",
+          "deltas": {
+            "voice": 1,
+            "exposure": 0,
+            "horizon": -1
+          },
+          "gained": "A solid post in your own words, done by 11:20.",
+          "cost": "You know the reading secondhand. If it comes up in class Thursday, you'll be working from someone else's notes.",
+          "extra": {
+            "claire": "You notice the summary gets the author's main point wrong. You catch it. Most people wouldn't."
+          }
+        },
+        {
+          "id": "b",
+          "text": "Skim the first ten pages and write an honest, thin post.",
+          "deltas": {
+            "voice": 2,
+            "exposure": 0,
+            "horizon": -1
+          },
+          "gained": "Every word is yours, and it's in on time.",
+          "cost": "It's thin, and it reads thin. You learned about a quarter of what was assigned.",
+          "extra": {}
+        },
+        {
+          "id": "c",
+          "text": "Have AI write the post, then change a few sentences so it sounds like you.",
+          "deltas": {
+            "voice": -2,
+            "exposure": -1,
+            "horizon": -2
+          },
+          "gained": "Forty minutes back and an actual night of sleep.",
+          "cost": "It's not your post. The syllabus is vague about this, and you didn't check.",
+          "extra": {
+            "kendall": "Done before the bus reaches campus. Half your teammates do this every week."
+          }
+        },
+        {
+          "id": "d",
+          "text": "Skip it. Take the zero and do the full reading tomorrow, when you can think.",
+          "deltas": {
+            "voice": 0,
+            "exposure": 1,
+            "horizon": 2
+          },
+          "gained": "Tomorrow you'll actually understand the reading.",
+          "cost": "A zero on the books. One percent doesn't sound like much until it's the second time.",
+          "extra": {
+            "danny": "For you, this is the second zero. The number in your grade calculator just turned yellow."
+          }
+        }
+      ]
+    },
+    {
+      "id": "brainstorm",
+      "title": "Brainstorming Only",
+      "situation": "The syllabus says: \"AI may be used for brainstorming, not drafting.\" You asked an AI to brainstorm ideas for your 6-page paper due Wednesday. It gave you a full outline with topic sentences and a thesis sharper than yours. It's Sunday night, and the professor doesn't answer email on weekends.",
+      "twists": {
+        "inez": "It's the research paper for art history, the requirement you've put off since sophomore year.",
+        "kendall": "You're away at a tournament Tuesday and Wednesday. Whatever you write has to happen tonight and Monday.",
+        "danny": "This paper is 25% of the grade in the class you're closest to failing.",
+        "claire": "The AI's thesis is better than yours. That has never happened before."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the outline's structure, but write every sentence yourself.",
+          "deltas": {
+            "voice": 0,
+            "exposure": -1,
+            "horizon": 0
+          },
+          "gained": "A strong skeleton and sentences that are yours.",
+          "cost": "The argument's shape isn't yours, and you can't ask anyone until Monday whether that counts as brainstorming.",
+          "extra": {}
+        },
+        {
+          "id": "b",
+          "text": "Close it and build your own outline from scratch.",
+          "deltas": {
+            "voice": 2,
+            "exposure": 0,
+            "horizon": 2
+          },
+          "gained": "No question about whose paper this is.",
+          "cost": "Two more hours, and a thesis you already know is weaker than the one you just saw.",
+          "extra": {
+            "kendall": "Those two hours were your only sleep before the tournament.",
+            "claire": "The weaker thesis bothers you more than the lost two hours."
+          }
+        },
+        {
+          "id": "c",
+          "text": "Use the outline and add a note: \"Outline developed with AI assistance.\"",
+          "deltas": {
+            "voice": -1,
+            "exposure": 2,
+            "horizon": 0
+          },
+          "gained": "You're honest, and you get to bed.",
+          "cost": "You're betting the professor reads that note as good faith and not as a confession.",
+          "extra": {
+            "danny": "On probation, \"AI assistance\" is a phrase you'd rather no professor read next to your name."
+          }
+        },
+        {
+          "id": "d",
+          "text": "Use it and say nothing. You asked for brainstorming, and that's what you got.",
+          "deltas": {
+            "voice": -1,
+            "exposure": -2,
+            "horizon": -1
+          },
+          "gained": "The best paper you could turn in by Wednesday.",
+          "cost": "You'll reread that syllabus line a few more times this week.",
+          "extra": {}
+        }
+      ]
+    },
+    {
+      "id": "jordan",
+      "title": "Jordan's Section",
+      "situation": "Your group's report is due in three hours. Jordan's section is obviously AI-generated: smooth, generic, and citing a 2021 study that doesn't exist. Everyone in the group gets the same grade.",
+      "twists": {
+        "inez": "Jordan helped you hang your junior show at 1 a.m. You owe him.",
+        "kendall": "You've missed two group meetings for games. You're not sure you have standing to call anyone out.",
+        "danny": "Honestly, Jordan's section reads better than yours does.",
+        "claire": "You tutored Jordan at the Writing Center last week. He brought in this exact draft."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Rewrite Jordan's section yourself without telling anyone.",
+          "deltas": {
+            "voice": 1,
+            "exposure": -1,
+            "horizon": -1
+          },
+          "gained": "The report is clean and the grade is safe.",
+          "cost": "Two hours of your night. Jordan will never know what you did, or that he needed it.",
+          "extra": {
+            "claire": "You're rewriting a draft you already watched him write. It feels like grading your own tutoring."
+          }
+        },
+        {
+          "id": "b",
+          "text": "Fix just the fake citation and leave the rest.",
+          "deltas": {
+            "voice": -1,
+            "exposure": -2,
+            "horizon": -1
+          },
+          "gained": "Fifteen minutes, and the one thing most likely to get flagged is gone.",
+          "cost": "You just edited AI writing into a report with your name on it.",
+          "extra": {}
+        },
+        {
+          "id": "c",
+          "text": "Call it out in the group chat.",
+          "deltas": {
+            "voice": 0,
+            "exposure": 2,
+            "horizon": 1
+          },
+          "gained": "It's out in the open, and it's everyone's problem now, not just yours.",
+          "cost": "Jordan gets defensive, the chat goes quiet, and there are still three hours left.",
+          "extra": {
+            "kendall": "Jordan replies: \"says the person who missed two meetings.\""
+          }
+        },
+        {
+          "id": "d",
+          "text": "Email the professor before you submit.",
+          "deltas": {
+            "voice": 0,
+            "exposure": 1,
+            "horizon": 0
+          },
+          "gained": "You're on record, and your grade isn't tied to his choice.",
+          "cost": "Jordan might face an integrity case, and the group will figure out who sent the email.",
+          "extra": {
+            "inez": "You think about 1 a.m. in the gallery the whole time you're typing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "flag",
+      "title": "81%",
+      "situation": "You wrote every word of this essay. A friend runs it through an AI detector anyway: \"81% likely AI-generated.\" It's due at 9 a.m., and the syllabus says the professor uses detection software.",
+      "twists": {
+        "inez": "Years of critique have given you a formal, lyrical style. Apparently that looks like a machine to a machine.",
+        "kendall": "You wrote it in 20-minute bursts in your phone's notes app. There's no clean draft history to show anyone.",
+        "danny": "It's the first essay this semester you actually cared about. The professor already knows you're on probation.",
+        "claire": "Your writing is clean, structured, and full of transitions, which is exactly what you teach at the Writing Center."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Submit it as-is. You wrote it.",
+          "deltas": {
+            "voice": 2,
+            "exposure": 0,
+            "horizon": 0
+          },
+          "gained": "Your essay, untouched.",
+          "cost": "You're trusting the professor to trust you over a tool you just watched get it wrong.",
+          "extra": {
+            "danny": "If it gets flagged, probation turns a conversation into a hearing."
+          }
+        },
+        {
+          "id": "b",
+          "text": "Rough it up: shorter words, fewer transitions, a typo or two.",
+          "deltas": {
+            "voice": -1,
+            "exposure": -2,
+            "horizon": -1
+          },
+          "gained": "It will probably pass.",
+          "cost": "You spend an hour making your own writing worse to prove it's yours.",
+          "extra": {
+            "claire": "You're breaking every rule you teach, on purpose."
+          }
+        },
+        {
+          "id": "c",
+          "text": "Email the professor tonight with your draft history.",
+          "deltas": {
+            "voice": 1,
+            "exposure": 2,
+            "horizon": 0
+          },
+          "gained": "You're on record before anyone asks.",
+          "cost": "You may have just told them to look closely at an essay they would have read normally.",
+          "extra": {
+            "kendall": "All you can attach is a screenshot of forty note fragments. It looks worse than nothing."
+          }
+        },
+        {
+          "id": "d",
+          "text": "Run it through an AI \"humanizer\" until the score drops.",
+          "deltas": {
+            "voice": -2,
+            "exposure": -2,
+            "horizon": -1
+          },
+          "gained": "Five minutes and a clean score.",
+          "cost": "Now part of it actually is AI.",
+          "extra": {}
+        }
+      ]
+    }
+  ],
+  "finales": {
+    "inez": {
+      "id": "statement",
+      "title": "The Statement",
+      "situation": "Your thesis show opens in five weeks. The gallery needs your 1,500-word artist statement by Friday for the printed catalog. You've written 300 words and deleted 900. A classmate fed her slides and critique notes into an AI and says she finally has a statement that \"sounds like an artist.\"",
+      "options": [
+        {
+          "id": "a",
+          "text": "Record yourself talking through your prints like a critique, then edit the transcript into a statement. No AI.",
+          "deltas": {
+            "voice": 2,
+            "exposure": 0,
+            "horizon": 2
+          },
+          "gained": "Your thinking, in your own words, in a form you're actually good at.",
+          "cost": "Six hours you don't have, and it reads like talking, not writing."
+        },
+        {
+          "id": "b",
+          "text": "Let AI turn your voice memo into a first draft, then rewrite it line by line.",
+          "deltas": {
+            "voice": -1,
+            "exposure": -1,
+            "horizon": -1
+          },
+          "gained": "Done by Friday, and it sounds mostly like you.",
+          "cost": "You signed that letter. You'll think about it every time someone picks up the catalog."
+        },
+        {
+          "id": "c",
+          "text": "Tell your thesis advisor you're stuck and ask for another week.",
+          "deltas": {
+            "voice": 1,
+            "exposure": 2,
+            "horizon": 1
+          },
+          "gained": "Time, and an advisor who knows what's actually going on.",
+          "cost": "The catalog goes to print without your statement, or goes late for everyone."
+        },
+        {
+          "id": "d",
+          "text": "Write a plain, honest 400 words and send it as-is.",
+          "deltas": {
+            "voice": 2,
+            "exposure": 1,
+            "horizon": -1
+          },
+          "gained": "Everything in it is true, and it's in on time.",
+          "cost": "It's about a quarter of the length they asked for. The director might send it back."
+        }
+      ]
+    },
+    "kendall": {
+      "id": "email",
+      "title": "The Email",
+      "situation": "Lacrosse made the conference tournament, so you'll miss Thursday's midterm. Your coach gave the team a template email that opens \"Per athletic department policy.\" Your professor said in class that she's tired of athletes treating her course like it's optional. The email has to go out tonight.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Send the coach's template as-is.",
+          "deltas": {
+            "voice": -2,
+            "exposure": -1,
+            "horizon": -1
+          },
+          "gained": "Official, approved, and sent in one minute.",
+          "cost": "It reads exactly like the thing she said she's tired of."
+        },
+        {
+          "id": "b",
+          "text": "Ask AI to make the template warmer and more personal.",
+          "deltas": {
+            "voice": -1,
+            "exposure": -1,
+            "horizon": -1
+          },
+          "gained": "A polished, sincere-sounding email in two minutes.",
+          "cost": "\"Sincere-sounding.\" If she's read a hundred of these this year, she may recognize the tone."
+        },
+        {
+          "id": "c",
+          "text": "Write it yourself from scratch, including that you heard what she said in class.",
+          "deltas": {
+            "voice": 2,
+            "exposure": 2,
+            "horizon": 2
+          },
+          "gained": "It's actually from you, and it says the hard thing.",
+          "cost": "Forty-five minutes before film, and you might word it wrong."
+        },
+        {
+          "id": "d",
+          "text": "Skip the email and go to her office hours tomorrow.",
+          "deltas": {
+            "voice": 1,
+            "exposure": 1,
+            "horizon": 1
+          },
+          "gained": "Face to face, where tone can't get lost.",
+          "cost": "Office hours overlap with your lift. Now you're explaining that to your coach instead."
+        }
+      ]
+    },
+    "danny": {
+      "id": "plan",
+      "title": "The Plan",
+      "situation": "Probation rules: by Friday you owe the dean's office a 500-word \"Academic Success Plan\" explaining what went wrong and how you'll fix it. Someone you've never met will read it and decide whether you get another semester. You have a shift at the shop every night this week.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give AI your bullet points and let it write the plan.",
+          "deltas": {
+            "voice": -2,
+            "exposure": -1,
+            "horizon": -1
+          },
+          "gained": "It sounds exactly like what a dean wants to read, and it took ten minutes.",
+          "cost": "It's a promise about your life in someone else's words."
+        },
+        {
+          "id": "b",
+          "text": "Write it yourself, bluntly: you failed Calc twice and you work 25 hours a week.",
+          "deltas": {
+            "voice": 2,
+            "exposure": 2,
+            "horizon": 0
+          },
+          "gained": "It's true, and it sounds like you.",
+          "cost": "To someone who has never met you, blunt might read as not taking this seriously."
+        },
+        {
+          "id": "c",
+          "text": "Write it yourself, then ask AI to make it \"sound more professional.\"",
+          "deltas": {
+            "voice": -1,
+            "exposure": 0,
+            "horizon": 0
+          },
+          "gained": "Your story, in the voice they expect.",
+          "cost": "Somewhere between your draft and its version, the part that sounded like you got sanded off."
+        },
+        {
+          "id": "d",
+          "text": "Book a meeting with your advisor and write it with her.",
+          "deltas": {
+            "voice": 1,
+            "exposure": 2,
+            "horizon": 2
+          },
+          "gained": "A real person who has read a hundred of these and knows what works.",
+          "cost": "First you have to answer the three emails from her you've been avoiding. Her next opening is Thursday."
+        }
+      ]
+    },
+    "claire": {
+      "id": "walkin",
+      "title": "The Walk-In",
+      "situation": "It's your Writing Center shift. A first-year sits down with an essay that's obviously AI-generated and asks you to help make it \"sound more like a student wrote it.\" It's due in two hours. Writing Center policy says nothing about AI. She is clearly panicking.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Help her: go line by line, ask what she actually thinks, and put her words in.",
+          "deltas": {
+            "voice": 1,
+            "exposure": -1,
+            "horizon": 1
+          },
+          "gained": "She leaves with something closer to hers than what she walked in with.",
+          "cost": "You just spent an hour helping disguise an AI draft."
+        },
+        {
+          "id": "b",
+          "text": "Tell her you can't work on this draft, but you'll help her write a new paragraph from scratch.",
+          "deltas": {
+            "voice": 2,
+            "exposure": 1,
+            "horizon": 2
+          },
+          "gained": "A clear line, held.",
+          "cost": "Two hours isn't enough to start over. She might submit the AI version anyway."
+        },
+        {
+          "id": "c",
+          "text": "Help with citations and formatting only, and don't mention the AI.",
+          "deltas": {
+            "voice": -1,
+            "exposure": -2,
+            "horizon": -1
+          },
+          "gained": "No confrontation, and technically you only fixed commas.",
+          "cost": "You knew."
+        },
+        {
+          "id": "d",
+          "text": "Ask your director what the policy is before doing anything.",
+          "deltas": {
+            "voice": 0,
+            "exposure": -1,
+            "horizon": 0
+          },
+          "gained": "Whatever you do next, you're covered.",
+          "cost": "Twenty minutes of her two hours are gone, and now your director knows her name."
+        }
+      ]
+    }
+  },
+  "profiles": [
+    {
+      "id": "author",
+      "name": "The Author",
+      "axis": "voice",
+      "pole": "positive",
+      "concept": "Protected their own sentences, even when it cost time, length, or a grade.",
+      "text": "You kept your own sentences. When a faster version was sitting right there, you mostly wrote the slower one, even when yours came out shorter, rougher, or late. You know what your writing sounds like, and you protected it. That cost you time, and a couple of times it probably cost you points, because whoever grades the paper never sees what you chose not to use. They only see what you turned in."
+    },
+    {
+      "id": "producer",
+      "name": "The Producer",
+      "axis": "voice",
+      "pole": "negative",
+      "concept": "Treated writing as something to ship: it got done, and it read well.",
+      "text": "You got it done. Posts went in on time, emails went out, and papers read cleanly. When a tool could close the gap between what you had and what was expected, you used it, which is how a lot of real work gets finished, in school and after. What you traded was ownership. A few things with your name on them this semester, you couldn't explain line by line, and the voice in them isn't quite yours."
+    },
+    {
+      "id": "openbook",
+      "name": "The Open Book",
+      "axis": "exposure",
+      "pole": "positive",
+      "concept": "Disclosed, asked, and went on record, even when it made things awkward.",
+      "text": "You put things on the table. You disclosed, you emailed, you asked whoever was in charge, even when staying quiet was easier and nobody would have known. You were the one who said the awkward thing first. It didn't always go well. Being on record means being looked at, and a couple of times you handed someone else a decision about you that you could have kept for yourself."
+    },
+    {
+      "id": "bulletproof",
+      "name": "The Bulletproof",
+      "axis": "exposure",
+      "pole": "negative",
+      "concept": "Kept the risk low at every turn. Safe, but rarely sure what they'd say if they weren't worried.",
+      "text": "You kept the risk low. You smoothed over anything that could get flagged, didn't volunteer what nobody asked about, and left the gray areas gray. Nothing you did is likely to come back on you, and with this much riding on the semester, that's a reasonable thing to want. The cost is quieter. You never found out what would have happened if you'd said what you actually thought, and the problems you smoothed over are still there."
+    },
+    {
+      "id": "triage",
+      "name": "The Triage",
+      "axis": "horizon",
+      "pole": "negative",
+      "concept": "Made it through the week, every week, and paid for it later.",
+      "text": "You got through the week. Every decision went to whatever was on fire right then, and the fire kept moving, so you did too. Everything got turned in. The bill comes later: a reading you only know secondhand, a skill you didn't get to practice, a paper you'd rather not discuss in office hours. None of that shows up this week. Some of it shows up next week."
+    },
+    {
+      "id": "longgame",
+      "name": "The Long Game",
+      "axis": "horizon",
+      "pole": "positive",
+      "concept": "Took the short-term hit to build something that lasts.",
+      "text": "You kept picking the option that would teach you something, even when it cost sleep, a deadline, or a couple of points. Those costs were easy to feel. What you got back is harder to see and won't show up on a transcript anytime soon: the things you'll still be able to do when there's no tool open and nobody's grading. Whether that trade was worth it this particular week is a fair question. You made it anyway."
+    },
+    {
+      "id": "split",
+      "name": "The Split",
+      "axis": null,
+      "pole": null,
+      "concept": "Chose differently every time. The stakes decided, not a rule.",
+      "text": "You didn't follow one rule. Sometimes you used AI and sometimes you closed the tab. Sometimes you went on record and sometimes you kept your head down. If that looks inconsistent, look at the stakes instead: your choices tracked who was reading, what was riding on it, and how much time you had. That's probably how most people actually decide. The risk is that without a line, it's hard to explain afterward why this time was different from the last."
+    }
+  ],
+  "profileRules": {
+    "description": "Sum each axis over all 5 choices (range -10 to +10). Find the axis with the largest absolute total. If that absolute total is below splitThreshold, show The Split. Otherwise show the profile for that axis and the sign of its total. Break ties using tieBreakOrder.",
+    "splitThreshold": 3,
+    "tieBreakOrder": [
+      "voice",
+      "exposure",
+      "horizon"
+    ]
+  }
+}

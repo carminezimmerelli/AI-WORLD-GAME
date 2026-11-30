@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<style>
+:root {
+  --bg: #faf8f4;
+  --text: #1f2328;
+  --muted: #595f66;
+  --accent: #0b5d73;
+  --accent-tint: #e8f1f4;
+  --line: #cfc9bd;
+  --card: #ffffff;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+main { padding-top: 24px; padding-bottom: 64px; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 12px; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1rem; }
+p { margin: 0 0 14px; }
+[tabindex="-1"]:focus { outline: none; }
+.muted { color: var(--muted); }
+
+/* Draft banner */
+.banner { background: #ece8de; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.45; }
+.banner .wrap { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding-top: 8px; padding-bottom: 8px; }
+.banner p { margin: 0; }
+.banner button { flex: none; }
+
+/* Buttons */
+button { font: inherit; color: inherit; }
+.btn {
+  min-height: 48px; padding: 0 24px; border-radius: 8px; cursor: pointer;
+  border: 2px solid var(--accent); background: var(--accent); color: #fff; font-weight: 600;
+}
+.btn.secondary { background: transparent; color: var(--accent); }
+.btn.small { min-height: 44px; padding: 0 14px; font-size: 14px; background: transparent; color: var(--text); border-color: var(--muted); }
+.btn:focus-visible, .option:focus-visible, .card:focus-visible {
+  outline: 3px solid var(--text); outline-offset: 3px;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+/* Title */
+.subtitle { font-size: 1.25rem; color: var(--muted); margin-bottom: 20px; }
+
+/* Character select */
+.cards { display: grid; gap: 12px; grid-template-columns: 1fr; margin-bottom: 20px; }
+@media (min-width: 600px) { .cards { grid-template-columns: 1fr 1fr; } }
+.card {
+  display: block; width: 100%; min-height: 64px; text-align: left; cursor: pointer;
+  padding: 12px 16px; background: var(--card); border: 2px solid var(--line); border-radius: 8px;
+}
+.card:hover { border-color: var(--accent); }
+.card[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-tint); }
+.card .name { display: block; font-weight: 700; }
+.card .tagline { display: block; color: var(--muted); font-size: 16px; line-height: 1.4; }
+.detail h3 { color: var(--accent); margin-bottom: 2px; }
+
+/* Scenario */
+.progress { color: var(--muted); font-size: 15px; letter-spacing: 0.02em; margin-bottom: 6px; }
+.callout { border-left: 4px solid var(--accent); background: var(--accent-tint); padding: 10px 16px; margin: 18px 0; border-radius: 0 8px 8px 0; }
+.callout .label { font-weight: 700; margin: 0; }
+.callout p:last-child { margin-bottom: 0; }
+.options { margin-top: 20px; }
+.option {
+  display: grid; grid-template-columns: 2rem 1fr; align-items: start; gap: 8px;
+  width: 100%; min-height: 48px; margin: 0 0 10px; padding: 10px 14px; text-align: left; cursor: pointer;
+  background: var(--card); border: 2px solid var(--line); border-radius: 8px;
+}
+.option:hover { border-color: var(--accent); }
+.option .letter { font-weight: 700; color: var(--accent); }
+
+/* Consequence */
+.chosen { border: 2px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin-bottom: 18px; background: var(--card); display: grid; grid-template-columns: 2rem 1fr; gap: 8px; }
+.chosen .letter { font-weight: 700; color: var(--accent); }
+.chosen p { margin: 0; }
+.extra { font-style: italic; }
+
+/* Meters */
+.meters { margin: 24px 0 8px; }
+.meter { margin: 0 0 18px; }
+.meter-labels { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; line-height: 1.3; margin-bottom: 4px; }
+.meter-labels span:last-child { text-align: right; }
+.track { position: relative; height: 16px; background: #e4dfd3; border-radius: 8px; overflow: hidden; }
+.track::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--text); opacity: 0.55; }
+.fill { position: absolute; top: 0; bottom: 0; left: 50%; width: 0; background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .fill { transition: left 0.2s ease, width 0.2s ease; }
+}
+
+/* Profile */
+.concept { font-size: 1.1rem; }
+.profile-text { white-space: pre-line; }
+.profile-text.placeholder { border: 2px dashed var(--line); color: var(--muted); padding: 14px 16px; border-radius: 8px; }
+.receipt { padding-left: 1.4rem; margin: 0 0 8px; }
+.receipt li { margin-bottom: 10px; }
+.receipt .r-title { font-weight: 700; display: block; }
+
+/* Problems */
+.problems li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div id="banner-slot"></div>
+<div class="wrap"><main id="app"></main></div>
+
+<script type="application/json" id="game-content">{
+  "meta": {
+    "workingTitle": "Open Tab",
+    "subtitle": "A game about when to use AI in writing",
+    "draftNotice": "DRAFT: placeholder text written by Claude. The team rewrites all scenario and profile text before the final build.",
+    "intro": "Pick a student. You'll face five writing decisions in about six minutes. Nothing here is graded, and there's no right answer, only what each choice costs."
+  },
+  "axes": [
+    {
+      "id": "voice",
+      "negative": "Make it work",
+      "positive": "Make it yours"
+    },
+    {
+      "id": "exposure",
+      "negative": "Cover yourself",
+      "positive": "Put it on the table"
+    },
+    {
+      "id": "horizon",
+      "negative": "Get through this week",
+      "positive": "Build for later"
+    }
+  ],
+  "characters": [
+    {
+      "id": "inez",
+      "name": "Inez Ward",
+      "tagline": "Fifth-year studio art major",
+      "background": "Inez switched into printmaking from nursing halfway through sophomore year, which is why she's in her fifth year. She thinks in images and can talk about her work for an hour in critique, but she freezes the moment it has to become a paragraph. Her senior thesis show opens in April and needs a 1,500-word artist statement plus a written thesis paper. She has watched image generators scrape the work of artists she follows, and she signed an open letter against it.",
+      "pressure": "She's paying for this fifth year with loans and a print-shop job. There is no sixth year: if the writing slips, she doesn't graduate in May.",
+      "complication": "Using AI for her own words feels like crossing a picket line she helped draw. But she also thinks of the statement as paperwork next to the real work, and she isn't sure that's different from the attitude she's protesting."
+    },
+    {
+      "id": "kendall",
+      "name": "Kendall Price",
+      "tagline": "Two-sport athlete: soccer and lacrosse",
+      "background": "Kendall plays soccer in the fall and lacrosse in the spring, so she has no off-season. She's a communications major who writes most of her papers on her phone, on team buses, between 6 a.m. lifts and evening film sessions. Her drafts are sharp and her conclusions are rushed, because that's when the bus pulls in. Her team group chat trades tips about which AI tools professors can't catch.",
+      "pressure": "Her time comes in 20-minute pieces. Her athletic scholarship requires a 2.5, and an integrity violation means she can't compete.",
+      "complication": "Her teammates use it and her coach says \"use every tool you've got,\" so not using it feels like showing up without cleats. But her best writing happens when she's slow, and she can't tell if AI is covering for time she doesn't have or for skill she's not building."
+    },
+    {
+      "id": "danny",
+      "name": "Danny Kowalski",
+      "tagline": "On probation, aiming for exactly a 2.0",
+      "background": "Danny started in mechanical engineering, failed Calc II twice, and is now an undeclared sophomore on academic probation with a 1.94. He works 25 hours a week at his uncle's auto shop, the one place he feels good at something. He calculates the exact score he needs on every remaining assignment and does that much. He's blunt and funny in texts and thinks \"academic voice\" is a costume he can't get into.",
+      "pressure": "He needs a 2.0 this semester to stay enrolled and keep his financial aid. One zero could sink him. One integrity violation definitely would.",
+      "complication": "AI produces exactly the academic voice he can't fake, in seconds. But nobody has more to lose if he's caught, and the only thing a professor has ever praised was a paragraph he wrote in his own blunt way."
+    },
+    {
+      "id": "claire",
+      "name": "Claire Matthews",
+      "tagline": "4.0 pre-law student and Writing Center tutor",
+      "background": "Claire is a pre-law history major with a 4.0 and a shift at the campus Writing Center. She outlines everything, drafts a week early, and revises five times. She keeps a spreadsheet of every grade she's gotten in college. More and more of the students she tutors show up with AI drafts and ask her to make them \"sound less like AI.\"",
+      "pressure": "Perfectionism. An A- feels like a failure, and her sense of who she is runs through her transcript and her law school applications next fall.",
+      "complication": "She doesn't need AI for speed; the pull is polish. Asking it to critique her drafts at 2 a.m. makes them better every time, and she can no longer tell which sentences are hers. Meanwhile, she's the one who tells other students where the line is."
+    }
+  ],
+  "sharedScenarios": [
+    {
+      "id": "post9",
+      "title": "Post #9",
+      "situation": "It's 10:40 p.m. Your ninth discussion post of the semester is due at 11:59: 250 words responding to a 40-page reading. Each post is worth 1%. The professor replies to maybe two a week.",
+      "twists": {
+        "inez": "The reading is about the history of printmaking. You actually care about it, which makes skimming feel worse.",
+        "kendall": "You're on the bus back from an away game. Your phone is at 18%.",
+        "danny": "Discussion posts are 15% of your grade in this class, and you already took one zero.",
+        "claire": "You read half of it on Sunday. Then your Writing Center shift ran two hours long."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask AI for a summary of the reading, then write the post yourself from that.",
+          "deltas": {
+            "voice": 1,
+            "exposure": 0,
+            "horizon": -1
+          },
+          "gained": "A solid post in your own words, done by 11:20.",
+          "cost": "You know the reading secondhand. If it comes up in class Thursday, you'll be working from someone else's notes.",
+          "extra": {
+            "claire": "You notice the summary gets the author's main point wrong. You catch it. Most people wouldn't."
+          }
+        },
+        {
+          "id": "b",
+          "text": "Skim the first ten pages and write an honest, thin post.",
+          "deltas": {
+            "voice": 2,
+            "exposure": 0,
+            "horizon": -1
+          },
+          "gained": "Every word is yours, and it's in on time.",
+          "cost": "It's thin, and it reads thin. You learned about a quarter of what was assigned.",
+          "extra": {}
+        },
+        {
+          "id": "c",
+          "text": "Have AI write the post, then change a few sentences so it sounds like you.",
+          "deltas": {
+            "voice": -2,
+            "exposure": -1,
+            "horizon": -2
+          },
+          "gained": "Forty minutes back and an actual night of sleep.",
+          "cost": "It's not your post. The syllabus is vague about this, and you didn't check.",
+          "extra": {
+            "kendall": "Done before the bus reaches campus. Half your teammates do this every week."
+          }
+        },
+        {
+          "id": "d",
+          "text": "Skip it. Take the zero and do the full reading tomorrow, when you can think.",
+          "deltas": {
+            "voice": 0,
+            "exposure": 1,
+            "horizon": 2
+          },
+          "gained": "Tomorrow you'll actually understand the reading.",
+          "cost": "A zero on the books. One percent doesn't sound like much until it's the second time.",
+          "extra": {
+            "danny": "For you, this is the second zero. The number in your grade calculator just turned yellow."
+          }
+        }
+      ]
+    },
+    {
+      "id": "brainstorm",
+      "title": "Brainstorming Only",
+      "situation": "The syllabus says: \"AI may be used for brainstorming, not drafting.\" You asked an AI to brainstorm ideas for your 6-page paper due Wednesday. It gave you a full outline with topic sentences and a thesis sharper than yours. It's Sunday night, and the professor doesn't answer email on weekends.",
+      "twists": {
+        "inez": "It's the research paper for art history, the requirement you've put off since sophomore year.",
+        "kendall": "You're away at a tournament Tuesday and Wednesday. Whatever you write has to happen tonight and Monday.",
+        "danny": "This paper is 25% of the grade in the class you're closest to failing.",
+        "claire": "The AI's thesis is better than yours. That has never happened before."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the outline's structure, but write every sentence yourself.",
+          "deltas": {
+            "voice": 0,
+            "exposure": -1,
+            "horizon": 0
+          },
+          "gained": "A strong skeleton and sentences that are yours.",
+          "cost": "The argument's shape isn't yours, and you can't ask anyone until Monday whether that counts as brainstorming.",
+          "extra": {}
+        },
+        {
+          "id": "b",
+          "text": "Close it and build your own outline from scratch.",
+          "deltas": {
+            "voice": 2,
+            "exposure": 0,
+            "horizon": 2
+          },
+          "gained": "No question about whose paper this is.",
+          "cost": "Two more hours, and a thesis you already know is weaker than the one you just saw.",
+          "extra": {
+            "kendall": "Those two hours were your only sleep before the tournament.",
+            "claire": "The weaker thesis bothers you more than the lost two hours."
+          }
+        },
+        {
+          "id": "c",
+          "text": "Use the outline and add a note: \"Outline developed with AI assistance.\"",
+          "deltas": {
+            "voice": -1,
+            "exposure": 2,
+            "horizon": 0
+          },
+          "gained": "You're honest, and you get to bed.",
+          "cost": "You're betting the professor reads that note as good faith and not as a confession.",
+          "extra": {
+            "danny": "On probation, \"AI assistance\" is a phrase you'd rather no professor read next to your name."
+          }
+        },
+        {
+          "id": "d",
+          "text": "Use it and say nothing. You asked for brainstorming, and that's what you got.",
+          "deltas": {
+            "voice": -1,
+            "exposure": -2,
+            "horizon": -1
+          },
+          "gained": "The best paper you could turn in by Wednesday.",
+          "cost": "You'll reread that syllabus line a few more times this week.",
+          "extra": {}
+        }
+      ]
+    },
+    {
+      "id": "jordan",
+      "title": "Jordan's Section",
+      "situation": "Your group's report is due in three hours. Jordan's section is obviously AI-generated: smooth, generic, and citing a 2021 study that doesn't exist. Everyone in the group gets the same grade.",
+      "twists": {
+        "inez": "Jordan helped you hang your junior show at 1 a.m. You owe him.",
+        "kendall": "You've missed two group meetings for games. You're not sure you have standing to call anyone out.",
+        "danny": "Honestly, Jordan's section reads better than yours does.",
+        "claire": "You tutored Jordan at the Writing Center last week. He brought in this exact draft."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Rewrite Jordan's section yourself without telling anyone.",
+          "deltas": {
+            "voice": 1,
+            "exposure": -1,
+            "horizon": -1
+          },
+          "gained": "The report is clean and the grade is safe.",
+          "cost": "Two hours of your night. Jordan will never know what you did, or that he needed it.",
+          "extra": {
+            "claire": "You're rewriting a draft you already watched him write. It feels like grading your own tutoring."
+          }
+        },
+        {
+          "id": "b",
+          "text": "Fix just the fake citation and leave the rest.",
+          "deltas": {
+            "voice": -1,
+            "exposure": -2,
+            "horizon": -1
+          },
+          "gained": "Fifteen minutes, and the one thing most likely to get flagged is gone.",
+          "cost": "You just edited AI writing into a report with your name on it.",
+          "extra": {}
+        },
+        {
+          "id": "c",
+          "text": "Call it out in the group chat.",
+          "deltas": {
+            "voice": 0,
+            "exposure": 2,
+            "horizon": 1
+          },
+          "gained": "It's out in the open, and it's everyone's problem now, not just yours.",
+          "cost": "Jordan gets defensive, the chat goes quiet, and there are still three hours left.",
+          "extra": {
+            "kendall": "Jordan replies: \"says the person who missed two meetings.\""
+          }
+        },
+        {
+          "id": "d",
+          "text": "Email the professor before you submit.",
+          "deltas": {
+            "voice": 0,
+            "exposure": 1,
+            "horizon": 0
+          },
+          "gained": "You're on record, and your grade isn't tied to his choice.",
+          "cost": "Jordan might face an integrity case, and the group will figure out who sent the email.",
+          "extra": {
+            "inez": "You think about 1 a.m. in the gallery the whole time you're typing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "flag",
+      "title": "81%",
+      "situation": "You wrote every word of this essay. A friend runs it through an AI detector anyway: \"81% likely AI-generated.\" It's due at 9 a.m., and the syllabus says the professor uses detection software.",
+      "twists": {
+        "inez": "Years of critique have given you a formal, lyrical style. Apparently that looks like a machine to a machine.",
+        "kendall": "You wrote it in 20-minute bursts in your phone's notes app. There's no clean draft history to show anyone.",
+        "danny": "It's the first essay this semester you actually cared about. The professor already knows you're on probation.",
+        "claire": "Your writing is clean, structured, and full of transitions, which is exactly what you teach at the Writing Center."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Submit it as-is. You wrote it.",
+          "deltas": {
+            "voice": 2,
+            "exposure": 0,
+            "horizon": 0
+          },
+          "gained": "Your essay, untouched.",
+          "cost": "You're trusting the professor to trust you over a tool you just watched get it wrong.",
+          "extra": {
+            "danny": "If it gets flagged, probation turns a conversation into a hearing."
+          }
+        },
+        {
+          "id": "b",
+          "text": "Rough it up: shorter words, fewer transitions, a typo or two.",
+          "deltas": {
+            "voice": -1,
+            "exposure": -2,
+            "horizon": -1
+          },
+          "gained": "It will probably pass.",
+          "cost": "You spend an hour making your own writing worse to prove it's yours.",
+          "extra": {
+            "claire": "You're breaking every rule you teach, on purpose."
+          }
+        },
+        {
+          "id": "c",
+          "text": "Email the professor tonight with your draft history.",
+          "deltas": {
+            "voice": 1,
+            "exposure": 2,
+            "horizon": 0
+          },
+          "gained": "You're on record before anyone asks.",
+          "cost": "You may have just told them to look closely at an essay they would have read normally.",
+          "extra": {
+            "kendall": "All you can attach is a screenshot of forty note fragments. It looks worse than nothing."
+          }
+        },
+        {
+          "id": "d",
+          "text": "Run it through an AI \"humanizer\" until the score drops.",
+          "deltas": {
+            "voice": -2,
+            "exposure": -2,
+            "horizon": -1
+          },
+          "gained": "Five minutes and a clean score.",
+          "cost": "Now part of it actually is AI.",
+          "extra": {}
+        }
+      ]
+    }
+  ],
+  "finales": {
+    "inez": {
+      "id": "statement",
+      "title": "The Statement",
+      "situation": "Your thesis show opens in five weeks. The gallery needs your 1,500-word artist statement by Friday for the printed catalog. You've written 300 words and deleted 900. A classmate fed her slides and critique notes into an AI and says she finally has a statement that \"sounds like an artist.\"",
+      "options": [
+        {
+          "id": "a",
+          "text": "Record yourself talking through your prints like a critique, then edit the transcript into a statement. No AI.",
+          "deltas": {
+            "voice": 2,
+            "exposure": 0,
+            "horizon": 2
+          },
+          "gained": "Your thinking, in your own words, in a form you're actually good at.",
+          "cost": "Six hours you don't have, and it reads like talking, not writing."
+        },
+        {
+          "id": "b",
+          "text": "Let AI turn your voice memo into a first draft, then rewrite it line by line.",
+          "deltas": {
+            "voice": -1,
+            "exposure": -1,
+            "horizon": -1
+          },
+          "gained": "Done by Friday, and it sounds mostly like you.",
+          "cost": "You signed that letter. You'll think about it every time someone picks up the catalog."
+        },
+        {
+          "id": "c",
+          "text": "Tell your thesis advisor you're stuck and ask for another week.",
+          "deltas": {
+            "voice": 1,
+            "exposure": 2,
+            "horizon": 1
+          },
+          "gained": "Time, and an advisor who knows what's actually going on.",
+          "cost": "The catalog goes to print without your statement, or goes late for everyone."
+        },
+        {
+          "id": "d",
+          "text": "Write a plain, honest 400 words and send it as-is.",
+          "deltas": {
+            "voice": 2,
+            "exposure": 1,
+            "horizon": -1
+          },
+          "gained": "Everything in it is true, and it's in on time.",
+          "cost": "It's about a quarter of the length they asked for. The director might send it back."
+        }
+      ]
+    },
+    "kendall": {
+      "id": "email",
+      "title": "The Email",
+      "situation": "Lacrosse made the conference tournament, so you'll miss Thursday's midterm. Your coach gave the team a template email that opens \"Per athletic department policy.\" Your professor said in class that she's tired of athletes treating her course like it's optional. The email has to go out tonight.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Send the coach's template as-is.",
+          "deltas": {
+            "voice": -2,
+            "exposure": -1,
+            "horizon": -1
+          },
+          "gained": "Official, approved, and sent in one minute.",
+          "cost": "It reads exactly like the thing she said she's tired of."
+        },
+        {
+          "id": "b",
+          "text": "Ask AI to make the template warmer and more personal.",
+          "deltas": {
+            "voice": -1,
+            "exposure": -1,
+            "horizon": -1
+          },
+          "gained": "A polished, sincere-sounding email in two minutes.",
+          "cost": "\"Sincere-sounding.\" If she's read a hundred of these this year, she may recognize the tone."
+        },
+        {
+          "id": "c",
+          "text": "Write it yourself from scratch, including that you heard what she said in class.",
+          "deltas": {
+            "voice": 2,
+            "exposure": 2,
+            "horizon": 2
+          },
+          "gained": "It's actually from you, and it says the hard thing.",
+          "cost": "Forty-five minutes before film, and you might word it wrong."
+        },
+        {
+          "id": "d",
+          "text": "Skip the email and go to her office hours tomorrow.",
+          "deltas": {
+            "voice": 1,
+            "exposure": 1,
+            "horizon": 1
+          },
+          "gained": "Face to face, where tone can't get lost.",
+          "cost": "Office hours overlap with your lift. Now you're explaining that to your coach instead."
+        }
+      ]
+    },
+    "danny": {
+      "id": "plan",
+      "title": "The Plan",
+      "situation": "Probation rules: by Friday you owe the dean's office a 500-word \"Academic Success Plan\" explaining what went wrong and how you'll fix it. Someone you've never met will read it and decide whether you get another semester. You have a shift at the shop every night this week.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give AI your bullet points and let it write the plan.",
+          "deltas": {
+            "voice": -2,
+            "exposure": -1,
+            "horizon": -1
+          },
+          "gained": "It sounds exactly like what a dean wants to read, and it took ten minutes.",
+          "cost": "It's a promise about your life in someone else's words."
+        },
+        {
+          "id": "b",
+          "text": "Write it yourself, bluntly: you failed Calc twice and you work 25 hours a week.",
+          "deltas": {
+            "voice": 2,
+            "exposure": 2,
+            "horizon": 0
+          },
+          "gained": "It's true, and it sounds like you.",
+          "cost": "To someone who has never met you, blunt might read as not taking this seriously."
+        },
+        {
+          "id": "c",
+          "text": "Write it yourself, then ask AI to make it \"sound more professional.\"",
+          "deltas": {
+            "voice": -1,
+            "exposure": 0,
+            "horizon": 0
+          },
+          "gained": "Your story, in the voice they expect.",
+          "cost": "Somewhere between your draft and its version, the part that sounded like you got sanded off."
+        },
+        {
+          "id": "d",
+          "text": "Book a meeting with your advisor and write it with her.",
+          "deltas": {
+            "voice": 1,
+            "exposure": 2,
+            "horizon": 2
+          },
+          "gained": "A real person who has read a hundred of these and knows what works.",
+          "cost": "First you have to answer the three emails from her you've been avoiding. Her next opening is Thursday."
+        }
+      ]
+    },
+    "claire": {
+      "id": "walkin",
+      "title": "The Walk-In",
+      "situation": "It's your Writing Center shift. A first-year sits down with an essay that's obviously AI-generated and asks you to help make it \"sound more like a student wrote it.\" It's due in two hours. Writing Center policy says nothing about AI. She is clearly panicking.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Help her: go line by line, ask what she actually thinks, and put her words in.",
+          "deltas": {
+            "voice": 1,
+            "exposure": -1,
+            "horizon": 1
+          },
+          "gained": "She leaves with something closer to hers than what she walked in with.",
+          "cost": "You just spent an hour helping disguise an AI draft."
+        },
+        {
+          "id": "b",
+          "text": "Tell her you can't work on this draft, but you'll help her write a new paragraph from scratch.",
+          "deltas": {
+            "voice": 2,
+            "exposure": 1,
+            "horizon": 2
+          },
+          "gained": "A clear line, held.",
+          "cost": "Two hours isn't enough to start over. She might submit the AI version anyway."
+        },
+        {
+          "id": "c",
+          "text": "Help with citations and formatting only, and don't mention the AI.",
+          "deltas": {
+            "voice": -1,
+            "exposure": -2,
+            "horizon": -1
+          },
+          "gained": "No confrontation, and technically you only fixed commas.",
+          "cost": "You knew."
+        },
+        {
+          "id": "d",
+          "text": "Ask your director what the policy is before doing anything.",
+          "deltas": {
+            "voice": 0,
+            "exposure": -1,
+            "horizon": 0
+          },
+          "gained": "Whatever you do next, you're covered.",
+          "cost": "Twenty minutes of her two hours are gone, and now your director knows her name."
+        }
+      ]
+    }
+  },
+  "profiles": [
+    {
+      "id": "author",
+      "name": "The Author",
+      "axis": "voice",
+      "pole": "positive",
+      "concept": "Protected their own sentences, even when it cost time, length, or a grade.",
+      "text": "You kept your own sentences. When a faster version was sitting right there, you mostly wrote the slower one, even when yours came out shorter, rougher, or late. You know what your writing sounds like, and you protected it. That cost you time, and a couple of times it probably cost you points, because whoever grades the paper never sees what you chose not to use. They only see what you turned in."
+    },
+    {
+      "id": "producer",
+      "name": "The Producer",
+      "axis": "voice",
+      "pole": "negative",
+      "concept": "Treated writing as something to ship: it got done, and it read well.",
+      "text": "You got it done. Posts went in on time, emails went out, and papers read cleanly. When a tool could close the gap between what you had and what was expected, you used it, which is how a lot of real work gets finished, in school and after. What you traded was ownership. A few things with your name on them this semester, you couldn't explain line by line, and the voice in them isn't quite yours."
+    },
+    {
+      "id": "openbook",
+      "name": "The Open Book",
+      "axis": "exposure",
+      "pole": "positive",
+      "concept": "Disclosed, asked, and went on record, even when it made things awkward.",
+      "text": "You put things on the table. You disclosed, you emailed, you asked whoever was in charge, even when staying quiet was easier and nobody would have known. You were the one who said the awkward thing first. It didn't always go well. Being on record means being looked at, and a couple of times you handed someone else a decision about you that you could have kept for yourself."
+    },
+    {
+      "id": "bulletproof",
+      "name": "The Bulletproof",
+      "axis": "exposure",
+      "pole": "negative",
+      "concept": "Kept the risk low at every turn. Safe, but rarely sure what they'd say if they weren't worried.",
+      "text": "You kept the risk low. You smoothed over anything that could get flagged, didn't volunteer what nobody asked about, and left the gray areas gray. Nothing you did is likely to come back on you, and with this much riding on the semester, that's a reasonable thing to want. The cost is quieter. You never found out what would have happened if you'd said what you actually thought, and the problems you smoothed over are still there."
+    },
+    {
+      "id": "triage",
+      "name": "The Triage",
+      "axis": "horizon",
+      "pole": "negative",
+      "concept": "Made it through the week, every week, and paid for it later.",
+      "text": "You got through the week. Every decision went to whatever was on fire right then, and the fire kept moving, so you did too. Everything got turned in. The bill comes later: a reading you only know secondhand, a skill you didn't get to practice, a paper you'd rather not discuss in office hours. None of that shows up this week. Some of it shows up next week."
+    },
+    {
+      "id": "longgame",
+      "name": "The Long Game",
+      "axis": "horizon",
+      "pole": "positive",
+      "concept": "Took the short-term hit to build something that lasts.",
+      "text": "You kept picking the option that would teach you something, even when it cost sleep, a deadline, or a couple of points. Those costs were easy to feel. What you got back is harder to see and won't show up on a transcript anytime soon: the things you'll still be able to do when there's no tool open and nobody's grading. Whether that trade was worth it this particular week is a fair question. You made it anyway."
+    },
+    {
+      "id": "split",
+      "name": "The Split",
+      "axis": null,
+      "pole": null,
+      "concept": "Chose differently every time. The stakes decided, not a rule.",
+      "text": "You didn't follow one rule. Sometimes you used AI and sometimes you closed the tab. Sometimes you went on record and sometimes you kept your head down. If that looks inconsistent, look at the stakes instead: your choices tracked who was reading, what was riding on it, and how much time you had. That's probably how most people actually decide. The risk is that without a line, it's hard to explain afterward why this time was different from the last."
+    }
+  ],
+  "profileRules": {
+    "description": "Sum each axis over all 5 choices (range -10 to +10). Find the axis with the largest absolute total. If that absolute total is below splitThreshold, show The Split. Otherwise show the profile for that axis and the sign of its total. Break ties using tieBreakOrder.",
+    "splitThreshold": 3,
+    "tieBreakOrder": [
+      "voice",
+      "exposure",
+      "horizon"
+    ]
+  }
+}</script>
+<script>
+'use strict';
+
+/* All hardcoded UI words live here. Edit freely. {braces} are filled in by the code. */
+const UI_STRINGS = {
+  start: 'Start',
+  dismiss: 'Dismiss',
+  selectHeading: 'Choose a student',
+  labelBackground: 'Background',
+  labelPressure: 'Pressure',
+  labelComplication: 'AI complication',
+  playAs: 'Play as {name}',
+  progress: 'Scenario {n} of {total}',
+  twistLabel: 'For {name}:',
+  gained: 'What you gained:',
+  cost: 'What it cost:',
+  next: 'Next',
+  yourChoices: 'Your choices',
+  playAgain: 'Play again',
+  playElse: 'Play as someone else',
+  meterAria: '{negative} versus {positive}: {value} on a scale from -10 to 10',
+  problemsHeading: 'The game content has problems. Fix them in the game-content block of index.html, then reload the page.',
+  problemParse: 'The game-content block is not valid JSON: {detail}',
+  problemMissing: 'Missing or invalid: {what}',
+  problemTwist: 'Shared scenario "{scenario}" has no twist for character "{character}".',
+  problemFinale: 'Character "{character}" has no finale.',
+  problemOptions: '"{scenario}" must have 4 options (found {count}).',
+  problemDelta: 'Option "{option}" in "{scenario}" has no numeric delta for axis "{axis}".',
+  problemProfiles: 'Expected 7 profiles (found {count}).',
+  problemNullProfile: 'No profile has axis set to null.',
+  problemPole: 'No profile for axis "{axis}" with pole "{pole}".'
+};
+
+function fmt(template, vars) {
+  return template.replace(/\{(\w+)\}/g, function (m, k) { return k in vars ? String(vars[k]) : m; });
+}
+
+/* ---------- Scoring: pure function ---------- */
+// BEGIN computeProfile
+function computeProfile(totals, content) {
+  const rules = content.profileRules;
+  const ids = content.axes.map(function (a) { return a.id; });
+  const order = rules.tieBreakOrder
+    .filter(function (id) { return ids.indexOf(id) !== -1; })
+    .concat(ids.filter(function (id) { return rules.tieBreakOrder.indexOf(id) === -1; }));
+  let best = null;
+  let bestAbs = -1;
+  for (const id of order) {
+    const abs = Math.abs(totals[id] || 0);
+    if (abs > bestAbs) { best = id; bestAbs = abs; }
+  }
+  if (best === null || bestAbs < rules.splitThreshold || totals[best] === 0) {
+    return content.profiles.find(function (p) { return p.axis === null; });
+  }
+  const pole = totals[best] > 0 ? 'positive' : 'negative';
+  return content.profiles.find(function (p) { return p.axis === best && p.pole === pole; });
+}
+// END computeProfile
+
+/* ---------- Validation ---------- */
+function validateContent(c) {
+  const problems = [];
+  const add = function (key, vars) { problems.push(fmt(UI_STRINGS[key], vars || {})); };
+  const isStr = function (v) { return typeof v === 'string'; };
+  const isObj = function (v) { return v !== null && typeof v === 'object' && !Array.isArray(v); };
+
+  if (!isObj(c)) { add('problemMissing', { what: 'the content object' }); return problems; }
+
+  if (!isObj(c.meta)) add('problemMissing', { what: 'meta' });
+  else ['workingTitle', 'subtitle', 'draftNotice', 'intro'].forEach(function (k) {
+    if (!isStr(c.meta[k])) add('problemMissing', { what: 'meta.' + k });
+  });
+
+  if (!Array.isArray(c.axes) || c.axes.length === 0) add('problemMissing', { what: 'axes' });
+  else c.axes.forEach(function (a, i) {
+    ['id', 'negative', 'positive'].forEach(function (k) {
+      if (!isObj(a) || !isStr(a[k])) add('problemMissing', { what: 'axes[' + i + '].' + k });
+    });
+  });
+
+  if (!Array.isArray(c.characters) || c.characters.length === 0) add('problemMissing', { what: 'characters' });
+  else c.characters.forEach(function (ch, i) {
+    ['id', 'name', 'tagline', 'background', 'pressure', 'complication'].forEach(function (k) {
+      if (!isObj(ch) || !isStr(ch[k])) add('problemMissing', { what: 'characters[' + i + '].' + k });
+    });
+  });
+
+  if (!Array.isArray(c.sharedScenarios)) add('problemMissing', { what: 'sharedScenarios' });
+  if (!isObj(c.finales)) add('problemMissing', { what: 'finales' });
+  if (!Array.isArray(c.profiles)) add('problemMissing', { what: 'profiles' });
+  if (!isObj(c.profileRules) || typeof c.profileRules.splitThreshold !== 'number' || !Array.isArray(c.profileRules.tieBreakOrder)) {
+    add('problemMissing', { what: 'profileRules (splitThreshold and tieBreakOrder)' });
+  }
+  if (problems.length) return problems; // structure too broken for deeper checks
+
+  const axisIds = c.axes.map(function (a) { return a.id; });
+  const charIds = c.characters.map(function (ch) { return ch.id; });
+
+  function checkScenario(sc, label, needTwists) {
+    ['id', 'title', 'situation'].forEach(function (k) {
+      if (!isObj(sc) || !isStr(sc[k])) add('problemMissing', { what: label + '.' + k });
+    });
+    if (!isObj(sc)) return;
+    if (needTwists) {
+      charIds.forEach(function (id) {
+        if (!isObj(sc.twists) || !isStr(sc.twists[id])) add('problemTwist', { scenario: label, character: id });
+      });
+    }
+    if (!Array.isArray(sc.options) || sc.options.length !== 4) {
+      add('problemOptions', { scenario: label, count: Array.isArray(sc.options) ? sc.options.length : 0 });
+    }
+    if (!Array.isArray(sc.options)) return;
+    sc.options.forEach(function (o, i) {
+      const oLabel = isObj(o) && isStr(o.id) ? o.id : String(i);
+      ['id', 'text', 'gained', 'cost'].forEach(function (k) {
+        if (!isObj(o) || !isStr(o[k])) add('problemMissing', { what: label + ' option ' + oLabel + ' ' + k });
+      });
+      if (isObj(o) && o.extra !== undefined && !isObj(o.extra)) add('problemMissing', { what: label + ' option ' + oLabel + ' extra' });
+      axisIds.forEach(function (ax) {
+        if (!isObj(o) || !isObj(o.deltas) || typeof o.deltas[ax] !== 'number') {
+          add('problemDelta', { option: oLabel, scenario: label, axis: ax });
+        }
+      });
+    });
+  }
+
+  c.sharedScenarios.forEach(function (sc, i) {
+    checkScenario(sc, isObj(sc) && isStr(sc.id) ? sc.id : 'sharedScenarios[' + i + ']', true);
+  });
+  charIds.forEach(function (id) {
+    if (!isObj(c.finales[id])) add('problemFinale', { character: id });
+    else checkScenario(c.finales[id], 'finale ' + id, false);
+  });
+
+  if (c.profiles.length !== 7) add('problemProfiles', { count: c.profiles.length });
+  if (!c.profiles.some(function (p) { return isObj(p) && p.axis === null; })) add('problemNullProfile');
+  c.profiles.forEach(function (p, i) {
+    ['id', 'name', 'concept', 'text'].forEach(function (k) {
+      if (!isObj(p) || !isStr(p[k])) add('problemMissing', { what: 'profiles[' + i + '].' + k });
+    });
+  });
+  axisIds.forEach(function (ax) {
+    ['positive', 'negative'].forEach(function (pole) {
+      if (!c.profiles.some(function (p) { return isObj(p) && p.axis === ax && p.pole === pole; })) {
+        add('problemPole', { axis: ax, pole: pole });
+      }
+    });
+  });
+  return problems;
+}
+
+/* ---------- DOM helpers ---------- */
+function el(tag, opts, kids) {
+  const o = opts || {};
+  const n = document.createElement(tag);
+  if (o.cls) n.className = o.cls;
+  if (o.text !== undefined) n.textContent = o.text;
+  if (o.attrs) Object.keys(o.attrs).forEach(function (k) { n.setAttribute(k, o.attrs[k]); });
+  if (o.on) Object.keys(o.on).forEach(function (k) { n.addEventListener(k, o.on[k]); });
+  (kids || []).forEach(function (kid) { if (kid) n.appendChild(kid); });
+  return n;
+}
+function labeled(labelText, bodyText, cls) {
+  return el('p', { cls: cls }, [el('strong', { text: labelText }), document.createTextNode(' '), el('span', { text: bodyText })]);
+}
+function firstName(ch) { return ch.name.split(' ')[0]; }
+function letterOf(i) { return String.fromCharCode(65 + i); }
+
+/* ---------- App state ---------- */
+const $app = document.getElementById('app');
+let content = null;
+let bannerDismissed = false;
+const state = { screen: 'none', run: null };
+
+function show(screen, node) {
+  state.screen = screen;
+  $app.replaceChildren(node);
+  window.scrollTo(0, 0);
+  const f = node.querySelector('[data-focus]');
+  if (f) f.focus({ preventScroll: true });
+}
+
+function clearBanner() { document.getElementById('banner-slot').replaceChildren(); }
+
+/* ---------- Meters ---------- */
+function setFill(fill, v) {
+  const clamped = Math.max(-10, Math.min(10, v));
+  const pct = Math.abs(clamped) / 10 * 50;
+  fill.style.width = pct + '%';
+  fill.style.left = (clamped >= 0 ? 50 : 50 - pct) + '%';
+}
+function buildMeters(from, to) {
+  const wrap = el('div', { cls: 'meters' });
+  const pending = [];
+  content.axes.forEach(function (a) {
+    const label = fmt(UI_STRINGS.meterAria, { negative: a.negative, positive: a.positive, value: to[a.id] });
+    const fill = el('div', { cls: 'fill' });
+    setFill(fill, from[a.id]);
+    pending.push([fill, to[a.id]]);
+    wrap.appendChild(el('div', { cls: 'meter', attrs: { role: 'img', 'aria-label': label } }, [
+      el('div', { cls: 'meter-labels', attrs: { 'aria-hidden': 'true' } }, [
+        el('span', { text: a.negative }), el('span', { text: a.positive })
+      ]),
+      el('div', { cls: 'track', attrs: { 'aria-hidden': 'true' } }, [fill])
+    ]));
+  });
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () { pending.forEach(function (p) { setFill(p[0], p[1]); }); });
+  });
+  return wrap;
+}
+
+/* ---------- Screens ---------- */
+function renderTitle() {
+  const m = content.meta;
+  clearBanner();
+  if (!bannerDismissed) {
+    const banner = el('div', { cls: 'banner' }, [el('div', { cls: 'wrap' }, [
+      el('p', { text: m.draftNotice }),
+      el('button', {
+        cls: 'btn small', text: UI_STRINGS.dismiss, attrs: { type: 'button' },
+        on: { click: function () { bannerDismissed = true; clearBanner(); } }
+      })
+    ])]);
+    document.getElementById('banner-slot').appendChild(banner);
+  }
+  const root = el('section', {}, [
+    el('h1', { text: m.workingTitle, attrs: { tabindex: '-1', 'data-focus': '' } }),
+    el('p', { cls: 'subtitle', text: m.subtitle }),
+    el('p', { text: m.intro }),
+    el('div', { cls: 'actions' }, [
+      el('button', { cls: 'btn', text: UI_STRINGS.start, attrs: { type: 'button' }, on: { click: function () { renderSelect(null); } } })
+    ])
+  ]);
+  show('title', root);
+}
+
+function renderSelect(preselectId) {
+  clearBanner();
+  const cardsEl = el('div', { cls: 'cards' });
+  const detail = el('div', { cls: 'detail', attrs: { 'aria-live': 'polite' } });
+  const cardButtons = [];
+
+  function select(ch, scroll) {
+    cardButtons.forEach(function (b) { b.btn.setAttribute('aria-pressed', b.id === ch.id ? 'true' : 'false'); });
+    detail.replaceChildren(
+      el('h3', { text: UI_STRINGS.labelBackground }), el('p', { text: ch.background }),
+      el('h3', { text: UI_STRINGS.labelPressure }), el('p', { text: ch.pressure }),
+      el('h3', { text: UI_STRINGS.labelComplication }), el('p', { text: ch.complication }),
+      el('div', { cls: 'actions' }, [
+        el('button', {
+          cls: 'btn', text: fmt(UI_STRINGS.playAs, { name: firstName(ch) }), attrs: { type: 'button' },
+          on: { click: function () { startRun(ch); } }
+        })
+      ])
+    );
+    if (scroll) detail.scrollIntoView({ block: 'nearest' });
+  }
+
+  content.characters.forEach(function (ch) {
+    const btn = el('button', { cls: 'card', attrs: { type: 'button', 'aria-pressed': 'false' }, on: { click: function () { select(ch, true); } } }, [
+      el('span', { cls: 'name', text: ch.name }),
+      el('span', { cls: 'tagline', text: ch.tagline })
+    ]);
+    cardButtons.push({ id: ch.id, btn: btn });
+    cardsEl.appendChild(btn);
+  });
+
+  const root = el('section', {}, [
+    el('h2', { text: UI_STRINGS.selectHeading, attrs: { tabindex: '-1', 'data-focus': '' } }),
+    cardsEl,
+    detail
+  ]);
+  state.run = null;
+  show('select', root);
+  const pre = content.characters.find(function (ch) { return ch.id === preselectId; });
+  if (pre) select(pre, false);
+}
+
+function startRun(ch) {
+  const totals = {};
+  content.axes.forEach(function (a) { totals[a.id] = 0; });
+  const scenarios = content.sharedScenarios.map(function (s) { return { data: s, shared: true }; });
+  scenarios.push({ data: content.finales[ch.id], shared: false });
+  state.run = { ch: ch, scenarios: scenarios, i: 0, totals: totals, choices: [] };
+  renderScenario();
+}
+
+function renderScenario() {
+  const run = state.run;
+  const entry = run.scenarios[run.i];
+  const sc = entry.data;
+  const kids = [
+    el('p', { cls: 'progress', text: fmt(UI_STRINGS.progress, { n: run.i + 1, total: run.scenarios.length }) }),
+    el('h2', { text: sc.title, attrs: { tabindex: '-1', 'data-focus': '' } }),
+    el('p', { text: sc.situation })
+  ];
+  if (entry.shared) {
+    kids.push(el('div', { cls: 'callout' }, [
+      el('p', { cls: 'label', text: fmt(UI_STRINGS.twistLabel, { name: firstName(run.ch) }) }),
+      el('p', { text: sc.twists[run.ch.id] })
+    ]));
+  }
+  const opts = el('div', { cls: 'options' });
+  sc.options.forEach(function (o, idx) {
+    opts.appendChild(el('button', { cls: 'option', attrs: { type: 'button' }, on: { click: function () { chooseOption(idx); } } }, [
+      el('span', { cls: 'letter', text: letterOf(idx) }),
+      el('span', { text: o.text })
+    ]));
+  });
+  kids.push(opts);
+  show('scenario', el('section', {}, kids));
+}
+
+function chooseOption(idx) {
+  if (state.screen !== 'scenario') return;
+  const run = state.run;
+  const sc = run.scenarios[run.i].data;
+  const opt = sc.options[idx];
+  if (!opt) return;
+  const prev = Object.assign({}, run.totals);
+  content.axes.forEach(function (a) { run.totals[a.id] += opt.deltas[a.id]; });
+  run.choices.push({ title: sc.title, letter: letterOf(idx), text: opt.text });
+  renderConsequence(opt, prev);
+}
+
+function renderConsequence(opt, prev) {
+  const run = state.run;
+  const extra = opt.extra && opt.extra[run.ch.id];
+  const kids = [
+    el('div', { cls: 'chosen', attrs: { tabindex: '-1', 'data-focus': '' } }, [
+      el('span', { cls: 'letter', text: run.choices[run.choices.length - 1].letter }),
+      el('p', { text: opt.text })
+    ]),
+    labeled(UI_STRINGS.gained, opt.gained),
+    labeled(UI_STRINGS.cost, opt.cost)
+  ];
+  if (extra) kids.push(el('p', { cls: 'extra', text: extra }));
+  kids.push(buildMeters(prev, run.totals));
+  kids.push(el('div', { cls: 'actions' }, [
+    el('button', { cls: 'btn', text: UI_STRINGS.next, attrs: { type: 'button' }, on: { click: next } })
+  ]));
+  show('consequence', el('section', {}, kids));
+}
+
+function next() {
+  if (state.screen !== 'consequence') return;
+  const run = state.run;
+  if (run.i + 1 < run.scenarios.length) { run.i += 1; renderScenario(); }
+  else renderProfile();
+}
+
+function renderProfile() {
+  const run = state.run;
+  const profile = computeProfile(run.totals, content);
+  const isPlaceholder = profile.text.indexOf('[TEAM WRITES') === 0;
+  const receipt = el('ol', { cls: 'receipt' });
+  run.choices.forEach(function (c) {
+    receipt.appendChild(el('li', {}, [
+      el('span', { cls: 'r-title', text: c.title }),
+      el('span', { text: c.letter + '. ' + c.text })
+    ]));
+  });
+  const charId = run.ch.id;
+  const root = el('section', {}, [
+    el('h1', { text: profile.name, attrs: { tabindex: '-1', 'data-focus': '' } }),
+    el('p', { cls: 'concept', text: profile.concept }),
+    el('div', { cls: 'profile-text' + (isPlaceholder ? ' placeholder' : ''), text: profile.text }),
+    buildMeters(run.totals, run.totals),
+    el('h2', { text: UI_STRINGS.yourChoices }),
+    receipt,
+    el('div', { cls: 'actions' }, [
+      el('button', { cls: 'btn', text: UI_STRINGS.playAgain, attrs: { type: 'button' }, on: { click: function () { renderSelect(charId); } } }),
+      el('button', { cls: 'btn secondary', text: UI_STRINGS.playElse, attrs: { type: 'button' }, on: { click: function () { renderSelect(null); } } })
+    ])
+  ]);
+  show('profile', root);
+}
+
+function renderProblems(problems) {
+  clearBanner();
+  const list = el('ul', { cls: 'problems' });
+  problems.forEach(function (p) { list.appendChild(el('li', { text: p })); });
+  show('problems', el('section', {}, [
+    el('h1', { text: UI_STRINGS.problemsHeading, attrs: { tabindex: '-1', 'data-focus': '' } }),
+    list
+  ]));
+}
+
+/* ---------- Keyboard ---------- */
+document.addEventListener('keydown', function (e) {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (state.screen === 'scenario') {
+    const k = e.key.length === 1 ? e.key.toLowerCase() : '';
+    let idx = -1;
+    if (k >= '1' && k <= '4') idx = Number(k) - 1;
+    else if (k >= 'a' && k <= 'd') idx = k.charCodeAt(0) - 97;
+    if (idx >= 0) { e.preventDefault(); chooseOption(idx); }
+  } else if (state.screen === 'consequence' && e.key === 'Enter') {
+    const a = document.activeElement;
+    if (!a || a.tagName !== 'BUTTON') { e.preventDefault(); next(); }
+  }
+});
+
+/* ---------- Boot ---------- */
+(function boot() {
+  let parsed;
+  try {
+    parsed = JSON.parse(document.getElementById('game-content').textContent);
+  } catch (err) {
+    renderProblems([fmt(UI_STRINGS.problemParse, { detail: err.message })]);
+    return;
+  }
+  const problems = validateContent(parsed);
+  if (problems.length) { renderProblems(problems); return; }
+  content = parsed;
+  document.title = content.meta.workingTitle;
+  renderTitle();
+})();
+</script>
+</body>
+</html>
