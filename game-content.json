@@ -657,6 +657,7 @@
     "soundOff": "Sound: off",
     "soundTurnOn": "Turn sound on",
     "soundTurnOff": "Turn sound off",
+    "cardFaceDown": "Face-down card {n} of {total}",
     "holdHint": "Hold to choose",
     "allProfilesHeading": "Every profile you could have gotten",
     "youBadge": "You",

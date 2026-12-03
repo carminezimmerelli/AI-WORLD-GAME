@@ -82,3 +82,4 @@ New interface labels, all in `ui` (index.html embedded JSON and game-content.jso
 - `messageNow`: "now" (timestamp on the text-message twist bubble, added in step 3)
 - `meterChip`: "+{n} {pole}" (the chip that floats to a meter in the consequence reveal, e.g. "+2 Make it yours"; {pole} is the existing axis pole name the choice leaned toward, {n} the size of the move)
 - `soundTurnOn`: "Turn sound on" and `soundTurnOff`: "Turn sound off" (the sound button's accessible name, which says what pressing it will do; the visible "Sound: on" / "Sound: off" text is unchanged)
+- `cardFaceDown`: "Face-down card {n} of {total}" (the accessible name of a face-down card in the all-profiles grid on the profile screen, before it is turned over; it has no visible text)

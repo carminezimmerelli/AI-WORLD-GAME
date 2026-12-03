@@ -226,6 +226,62 @@ body[data-screen="scenario"] #mainwrap, body[data-screen="consequence"] #mainwra
 .receipt { padding-left: 1.4rem; margin: 0 0 8px; }
 .receipt li { margin-bottom: 10px; }
 .receipt .r-title { font-weight: 700; display: block; }
+/* Profile reveal (v2): the card spins in, the radar draws in, the week line, the grid of all 7 */
+body[data-screen="profile"] #mainwrap { max-width: 1080px; }
+.pf-stage { max-width: 720px; margin: 0 auto; perspective: 1200px; }
+.pf-card { padding: 24px 28px 14px; border: 2px solid var(--accent); border-radius: 18px; background: var(--card); box-shadow: 0 22px 44px -24px rgba(0, 0, 0, 0.6); }
+.pf-card h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin-bottom: 10px; }
+.pf-card .concept { font-weight: 600; }
+.pf-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; margin-top: 36px; align-items: start; }
+.pf-row h2, .pf-all h2 { font-size: 1.25rem; }
+.radar { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; overflow: visible; }
+.rd-ring, .rd-axis { fill: none; stroke: var(--line); stroke-width: 1; }
+.rd-mid { stroke-dasharray: 4 4; }
+.rd-fill { fill: var(--accent); fill-opacity: 0.22; stroke: none; }
+.rd-shape { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.rd-dot { fill: var(--accent); stroke: var(--bg); stroke-width: 2; transform-box: fill-box; transform-origin: center; }
+.rd-label { fill: var(--text); font-size: 13px; font-weight: 700; }
+.rd-label.even { fill: var(--muted); font-weight: 400; }
+.radar.pre .rd-shape { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.radar.pre .rd-fill, .radar.pre .rd-dot { opacity: 0; }
+.wk-line { position: relative; list-style: none; display: flex; margin: 8px 0 0; padding: 0; }
+.wk-line::before { content: ""; position: absolute; left: 10%; right: 10%; top: 21px; height: 2px; background: var(--line); }
+.wk-item { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.wk-node { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg); color: var(--text); font-weight: 700; cursor: pointer; }
+.wk-node.on { background: var(--accent); color: var(--on-accent); }
+.wk-node:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.wk-title { margin-top: 6px; padding: 0 2px; font-size: 13px; line-height: 1.25; text-align: center; color: var(--muted); overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
+.wk-detail { margin-top: 16px; padding: 14px 16px 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 16px; line-height: 1.5; }
+.wk-detail p { margin-bottom: 10px; }
+.wk-pick strong { display: block; }
+.pf-all { margin-top: 40px; }
+.pf-grid { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+.pf-grid li { display: grid; }
+@media (min-width: 900px) { .pf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pc { display: grid; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; perspective: 900px; }
+button.pc { cursor: pointer; border-radius: 12px; }
+button.pc:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.pc-in { display: grid; transform-style: preserve-3d; transition: transform 520ms cubic-bezier(0.3, 0.7, 0.2, 1); }
+.pc.up .pc-in { transform: rotateY(180deg); }
+.pc.still .pc-in { transform: none; transition: none; }
+.pc-face { grid-area: 1 / 1; min-width: 0; min-height: 150px; display: flex; flex-direction: column; padding: 14px 14px 16px; border: 2px solid var(--line); border-radius: 12px; background: var(--card); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.pc-up { transform: rotateY(180deg); }
+.pc.still .pc-up { transform: none; }
+.pc-down { border-color: var(--accent); background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--accent) 24%, var(--bg)) 0 10px, color-mix(in srgb, var(--accent) 10%, var(--bg)) 10px 20px); }
+.pc-down::after { content: ""; margin: auto; width: 46px; height: 46px; border-radius: 50%; border: 3px solid var(--accent); background: var(--bg); }
+.pc.you .pc-up { border-color: var(--accent); background: var(--accent-tint); }
+.pc-badge { align-self: flex-start; margin-bottom: 8px; padding: 1px 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; line-height: 1.6; }
+.pc-name { display: block; margin-bottom: 6px; font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+.pc-concept { display: block; font-size: 14px; line-height: 1.4; }
+@media (max-width: 899px) { .pf-row { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 640px) { .pf-card { padding: 18px 18px 8px; } .pf-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
+@media (prefers-reduced-motion: reduce) {
+  .pc-in, .pc.up .pc-in { transform: none; transition: none; }
+  .pc-face { -webkit-backface-visibility: visible; backface-visibility: visible; transition: opacity 150ms ease; }
+  .pc-up { transform: none; opacity: 0; }
+  .pc.up .pc-up, .pc.still .pc-up { opacity: 1; }
+  .pc.up .pc-down { opacity: 0; }
+}
 
 /* Problems */
 .problems li { margin-bottom: 6px; }
@@ -1071,6 +1127,7 @@ body[data-screen="title"] .tabs { animation: bob 6s ease-in-out infinite; }
     "soundOff": "Sound: off",
     "soundTurnOn": "Turn sound on",
     "soundTurnOff": "Turn sound off",
+    "cardFaceDown": "Face-down card {n} of {total}",
     "holdHint": "Hold to choose",
     "allProfilesHeading": "Every profile you could have gotten",
     "youBadge": "You",
@@ -1418,7 +1475,7 @@ function validateContent(c) {
     if (!isObj(c.themes) || !isObj(c.themes.title) || !okv(c.themes.title[k])) add('problemTheme', { what: 'title.' + k });
   });
   if (!isObj(c.ui)) add('problemMissing', { what: 'ui' });
-  else ['aiTabLabel', 'aiTabTooltip', 'soundOn', 'soundOff', 'holdHint', 'allProfilesHeading', 'youBadge', 'yourWeekHeading'].concat(['pressureLabel', 'skipHint', 'holdConfirmHint', 'liveConsequence', 'radarLabel', 'whatIfHint', 'whatIfPick', 'whatIfBanner', 'backToReal', 'foundStamp', 'foundCount', 'copyResult', 'copied', 'copyFailed', 'shareUrl', 'shareTemplate', 'messageNow', 'meterChip', 'soundTurnOn', 'soundTurnOff']).forEach(function (k) {
+  else ['aiTabLabel', 'aiTabTooltip', 'soundOn', 'soundOff', 'holdHint', 'allProfilesHeading', 'youBadge', 'yourWeekHeading'].concat(['pressureLabel', 'skipHint', 'holdConfirmHint', 'liveConsequence', 'radarLabel', 'whatIfHint', 'whatIfPick', 'whatIfBanner', 'backToReal', 'foundStamp', 'foundCount', 'copyResult', 'copied', 'copyFailed', 'shareUrl', 'shareTemplate', 'messageNow', 'meterChip', 'soundTurnOn', 'soundTurnOff', 'cardFaceDown']).forEach(function (k) {
     if (!isStr(c.ui[k])) add('problemMissing', { what: 'ui.' + k });
   });
   c.characters.forEach(function (ch) {
@@ -2953,7 +3010,7 @@ function burstFrom(node) {
 function cue(name, node) { // hook for the particle burst and the sounds ('confirm', 'flip', 'profile')
   if (name === 'confirm') sound('thump');
   else if (name === 'flip') { sound('swish'); burstFrom(node); }
-  else if (name === 'profile') sound('chime'); // step 7 calls cue('profile') on the profile reveal
+  else if (name === 'profile') sound('chime'); // renderProfile cues this as the profile card lands
 }
 function rvStop() {
   burstStop();
@@ -3175,31 +3232,282 @@ function next() {
   else renderProfile();
 }
 
-function renderProfile() {
-  const run = state.run;
-  const profile = computeProfile(run.totals, content);
-  const isPlaceholder = profile.text.indexOf('[TEAM WRITES') === 0;
-  const receipt = el('ol', { cls: 'receipt' });
-  run.choices.forEach(function (c) {
-    receipt.appendChild(el('li', {}, [
-      el('span', { cls: 'r-title', text: c.title }),
-      el('span', { text: c.letter + '. ' + c.text })
+/* ---------- Profile reveal ----------
+   The page crossfades to a deeper version of the character's theme, the profile card spins in (about 700ms),
+   the name types out, then the chime. The radar draws in when it scrolls into view. "Your week" puts the 5
+   choices on a line (hover or focus a day to read what it gained and cost), and all 7 profiles sit in a grid:
+   yours face-up with the You badge, the rest face-down until turned over. Reduced motion: it all just appears.
+   drawRadar(totals) and profileFor(totals) are pure functions of the totals, so the what-if view can reuse them.
+   PF owns every timer, animation and observer of this screen; resetRun() clears them and everything else. */
+const PF = { token: 0, timers: [], anims: [], io: null, real: null, whatIf: null };
+function pfStop() {
+  PF.token += 1;
+  PF.timers.forEach(clearTimeout); PF.timers = [];
+  PF.anims.forEach(function (a) { a.cancel(); }); PF.anims = [];
+  if (PF.io) { PF.io.disconnect(); PF.io = null; }
+}
+function pfAt(ms, fn) {
+  const t = PF.token;
+  PF.timers.push(setTimeout(function () { if (t === PF.token && state.screen === 'profile') fn(); }, ms));
+}
+function pfAnim(node, frames, opts) {
+  const a = node.animate(frames, opts);
+  PF.anims.push(a);
+  return a;
+}
+function resetRun() { // Play again / Play as someone else: nothing from the last run carries over
+  pfStop(); rvStop();
+  RV.done = true; RV.finish = null;
+  CLOCK.token += 1;
+  resetHold();
+  if (state.typing) state.typing.cancel();
+  PF.real = null; PF.whatIf = null;
+  if (LIVE.timer) { clearTimeout(LIVE.timer); LIVE.timer = 0; }
+  const live = document.getElementById('live');
+  if (live) live.textContent = '';
+  state.run = null;
+}
+
+/* a deeper version of a theme: darker for a dark theme, a deeper paper tone for a light one, never below text contrast */
+function hexArr(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function mixHex(a, b, k) { // k is the share of b, like color-mix(in srgb, a, b k)
+  const A = hexArr(a), B = hexArr(b);
+  return '#' + A.map(function (v, i) { return ('0' + Math.round(v + (B[i] - v) * k).toString(16)).slice(-2); }).join('');
+}
+function contrastRatio(a, b) { const x = relLum(a) + 0.05, y = relLum(b) + 0.05; return x > y ? x / y : y / x; }
+function deepTheme(t) {
+  const dark = relLum(t.bg) < 0.18;
+  for (let k = 1; k > 0.05; k -= 0.25) {
+    const bg = dark ? mixHex(t.bg, '#000000', 0.45 * k) : mixHex(t.bg, t.bg2, 0.55 * k);
+    const bg2 = dark ? mixHex(t.bg2, '#000000', 0.35 * k) : mixHex(t.bg2, t.ink, 0.1 * k);
+    if (contrastRatio(t.ink, bg) >= 7 && contrastRatio(mixHex(t.ink, bg, 0.24), bg) >= 4.5 && contrastRatio(t.accent, bg) >= 4.5) return { bg: bg, bg2: bg2 };
+  }
+  return { bg: t.bg, bg2: t.bg2 };
+}
+function applyDeepTheme(id) {
+  const t = content.themes[id];
+  if (!t) return;
+  applyTheme(id);
+  const d = deepTheme(t);
+  currentTheme = id + ':deep'; // so a later applyTheme(id) puts the normal theme back
+  document.body.style.setProperty('--bg', d.bg);
+  document.body.style.setProperty('--bg2', d.bg2);
+}
+
+function profileFor(totals) { return computeProfile(totals, content); }
+
+/* Radar: one point per axis, -10 at the middle, 0 on the dashed triangle, +10 at the tip. Each tip is
+   labelled with the pole the totals lean toward (both pole names, dimmed, when an axis sits at 0). */
+const RADAR = { cx: 180, cy: 132, r: 92 };
+function radarPoint(i, n, f) {
+  const a = -Math.PI / 2 + i * 2 * Math.PI / n;
+  return [RADAR.cx + Math.cos(a) * RADAR.r * f, RADAR.cy + Math.sin(a) * RADAR.r * f];
+}
+function radarPath(pts) { return 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') + ' Z'; }
+function radarLines(text) { // two lines, split at the space nearest the middle, when a pole name is long
+  if (text.length <= 14) return [text];
+  let best = -1;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === ' ' && (best < 0 || Math.abs(i - text.length / 2) < Math.abs(best - text.length / 2))) best = i;
+  }
+  return best < 0 ? [text] : [text.slice(0, best), text.slice(best + 1)];
+}
+function drawRadar(totals) { // pure: reads only the totals and content.axes, returns a new <svg>
+  const axes = content.axes, n = axes.length;
+  const val = function (a) { return Math.max(-10, Math.min(10, totals[a.id] || 0)); };
+  const label = content.ui.radarLabel + ': ' + axes.map(function (a) {
+    return fmt(UI_STRINGS.meterAria, { negative: a.negative, positive: a.positive, value: totals[a.id] || 0 });
+  }).join('; ');
+  const kids = [];
+  [1, 0.5].forEach(function (f) {
+    kids.push(svg('path', { class: 'rd-ring' + (f === 0.5 ? ' rd-mid' : ''), d: radarPath(axes.map(function (a, i) { return radarPoint(i, n, f); })) }));
+  });
+  axes.forEach(function (a, i) {
+    const p = radarPoint(i, n, 1);
+    kids.push(svg('line', { class: 'rd-axis', x1: RADAR.cx, y1: RADAR.cy, x2: p[0].toFixed(1), y2: p[1].toFixed(1) }));
+  });
+  const pts = axes.map(function (a, i) { return radarPoint(i, n, (val(a) + 10) / 20); });
+  const fill = svg('path', { class: 'rd-fill', d: radarPath(pts) });
+  const shape = svg('path', { class: 'rd-shape', d: radarPath(pts), pathLength: 1 });
+  const dots = pts.map(function (p) { return svg('circle', { class: 'rd-dot', cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 5 }); });
+  kids.push(fill, shape);
+  axes.forEach(function (a, i) {
+    const v = val(a);
+    const lines = v > 0 ? radarLines(a.positive) : v < 0 ? radarLines(a.negative) : [a.negative, a.positive];
+    const tip = radarPoint(i, n, 1);
+    const above = tip[1] < RADAR.cy;
+    const y0 = above ? tip[1] - 12 - (lines.length - 1) * 16 : tip[1] + 24;
+    const text = svg('text', { class: 'rd-label' + (v === 0 ? ' even' : ''), 'text-anchor': 'middle' });
+    lines.forEach(function (line, j) {
+      const ts = svg('tspan', { x: tip[0].toFixed(1), y: (y0 + j * 16).toFixed(1) });
+      ts.textContent = line;
+      text.appendChild(ts);
+    });
+    kids.push(text);
+  });
+  const root = svg('svg', { class: 'radar', viewBox: '0 0 360 250', role: 'img', 'aria-label': label }, kids.concat(dots));
+  root.rd = { fill: fill, shape: shape, dots: dots };
+  return root;
+}
+function radarDrawIn(radar) { // the stroke draws round the shape, then the fill and the points fade in
+  radar.classList.remove('pre');
+  pfAnim(radar.rd.shape, [{ strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDasharray: '1 1', strokeDashoffset: 0 }], { duration: 900, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
+  pfAnim(radar.rd.fill, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 700, easing: 'ease', fill: 'backwards' });
+  radar.rd.dots.forEach(function (d, i) {
+    pfAnim(d, [{ opacity: 0, transform: 'scale(0.2)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 260, delay: 250 + i * 280, easing: 'ease-out', fill: 'backwards' });
+  });
+}
+
+/* Your week: the 5 choices as nodes on a line; hover or focus one to read what it gained and cost */
+function buildWeek(run) {
+  const detail = el('div', { cls: 'wk-detail' });
+  const line = el('ol', { cls: 'wk-line' });
+  const nodes = [];
+  const week = { node: null, nodes: nodes, detail: detail, current: -1, showDay: null };
+  week.showDay = function (i) {
+    const c = run.choices[i];
+    if (!c) return;
+    const opt = run.scenarios[i].data.options[c.idx];
+    week.current = i;
+    nodes.forEach(function (b, j) { b.classList.toggle('on', j === i); });
+    detail.replaceChildren(
+      el('p', { cls: 'wk-pick' }, [el('strong', { text: c.title }), el('span', { text: c.letter + '. ' + c.text })]),
+      labeled(UI_STRINGS.gained, opt.gained, 'wk-gain'),
+      labeled(UI_STRINGS.cost, opt.cost, 'wk-cost')
+    );
+  };
+  run.choices.forEach(function (c, i) {
+    const opt = run.scenarios[i].data.options[c.idx];
+    const descId = 'wk-desc-' + i;
+    const b = el('button', {
+      cls: 'wk-node', text: c.letter,
+      attrs: { type: 'button', 'aria-label': c.title + ', ' + c.letter + '. ' + c.text, 'aria-describedby': descId },
+      on: {
+        focus: function () { week.showDay(i); },
+        click: function () { week.showDay(i); },
+        pointerenter: function (e) { if (e.pointerType === 'mouse') week.showDay(i); }
+      }
+    });
+    nodes.push(b);
+    line.appendChild(el('li', { cls: 'wk-item' }, [
+      b,
+      el('span', { cls: 'wk-title', text: c.title, attrs: { 'aria-hidden': 'true' } }),
+      el('span', { text: UI_STRINGS.gained + ' ' + opt.gained + ' ' + UI_STRINGS.cost + ' ' + opt.cost, attrs: { id: descId, hidden: '' } })
     ]));
   });
+  week.node = el('section', { cls: 'pf-week' }, [el('h2', { text: content.ui.yourWeekHeading }), line, detail]);
+  week.showDay(0);
+  return week;
+}
+
+/* All 7 profiles: the player's card is face-up with the You badge; the others turn over on click, Enter or Space */
+function buildAllProfiles(real) {
+  const ui = content.ui;
+  const list = content.profiles;
+  const grid = el('ul', { cls: 'pf-grid' });
+  const cards = {};
+  list.forEach(function (p, i) {
+    const up = el('span', { cls: 'pc-face pc-up' }, [
+      el('span', { cls: 'pc-name', text: p.name }),
+      el('span', { cls: 'pc-concept', text: p.concept })
+    ]);
+    let card, down = null;
+    if (p.id === real.id) {
+      up.insertBefore(el('span', { cls: 'pc-badge', text: ui.youBadge }), up.firstChild);
+      card = el('div', { cls: 'pc you up still', attrs: { 'data-id': p.id } }, [el('span', { cls: 'pc-in' }, [up])]);
+    } else {
+      const faceDown = fmt(ui.cardFaceDown, { n: i + 1, total: list.length });
+      down = el('span', { cls: 'pc-face pc-down', attrs: { 'aria-hidden': 'true' } });
+      up.setAttribute('aria-hidden', 'true');
+      card = el('button', { cls: 'pc', attrs: { type: 'button', 'aria-label': faceDown, 'data-id': p.id } }, [el('span', { cls: 'pc-in' }, [down, up])]);
+      card.addEventListener('click', function () {
+        const isUp = card.classList.toggle('up');
+        if (isUp) {
+          up.removeAttribute('aria-hidden');
+          card.removeAttribute('aria-label');
+          announce(p.name + '. ' + p.concept);
+        } else {
+          up.setAttribute('aria-hidden', 'true');
+          card.setAttribute('aria-label', faceDown);
+        }
+      });
+    }
+    cards[p.id] = { card: card, up: up, down: down };
+    grid.appendChild(el('li', {}, [card]));
+  });
+  return { node: grid, cards: cards };
+}
+
+function typeName(a, b, text) {
+  const t = PF.token;
+  let acc = 0, shown = 0;
+  Loop.add(function (dt) {
+    const n = (t !== PF.token || !a.isConnected || reduceMotion.matches) ? text.length : Math.min(text.length, Math.floor(acc += dt * 20));
+    if (n !== shown) { shown = n; a.textContent = text.slice(0, n); b.textContent = text.slice(n); }
+    if (n >= text.length) return false;
+  });
+}
+
+function renderProfile() {
+  const run = state.run;
+  const ui = content.ui;
   const charId = run.ch.id;
-  const root = el('section', {}, [
-    el('h1', { text: profile.name, attrs: { tabindex: '-1', 'data-focus': '' } }),
+  pfStop();
+  if (state.typing) state.typing.cancel();
+  const profile = profileFor(run.totals);
+  const still = reduceMotion.matches || !Element.prototype.animate;
+  const isPlaceholder = profile.text.indexOf('[TEAM WRITES') === 0;
+
+  const nameA = el('span', { cls: 'tw-a', text: still ? profile.name : '' });
+  const nameB = el('span', { cls: 'tw-b', text: still ? '' : profile.name });
+  const h1 = el('h1', { attrs: { tabindex: '-1', 'data-focus': '' } }, [nameA, nameB]);
+  const card = el('article', { cls: 'pf-card' }, [
+    h1,
     el('p', { cls: 'concept', text: profile.concept }),
-    el('div', { cls: 'profile-text' + (isPlaceholder ? ' placeholder' : ''), text: profile.text }),
-    buildMeters(run.totals, run.totals),
-    el('h2', { text: UI_STRINGS.yourChoices }),
-    receipt,
-    el('div', { cls: 'actions' }, [
-      el('button', { cls: 'btn', text: UI_STRINGS.playAgain, attrs: { type: 'button' }, on: { click: function () { renderSelect(charId); } } }),
-      el('button', { cls: 'btn secondary', text: UI_STRINGS.playElse, attrs: { type: 'button' }, on: { click: function () { renderSelect(null); } } })
+    el('div', { cls: 'profile-text' + (isPlaceholder ? ' placeholder' : ''), text: profile.text })
+  ]);
+  const radar = drawRadar(run.totals);
+  const radarBox = el('section', { cls: 'pf-radar' }, [el('h2', { text: ui.radarLabel }), radar]);
+  const week = buildWeek(run);
+  const all = buildAllProfiles(profile);
+  const root = el('section', { cls: 'pf' }, [
+    el('div', { cls: 'pf-stage' }, [card]),
+    el('div', { cls: 'pf-row' }, [radarBox, week.node]),
+    el('section', { cls: 'pf-all' }, [el('h2', { text: ui.allProfilesHeading }), all.node]),
+    el('div', { cls: 'actions pf-actions' }, [
+      el('button', { cls: 'btn', text: UI_STRINGS.playAgain, attrs: { type: 'button' }, on: { click: function () { resetRun(); renderSelect(charId); } } }),
+      el('button', { cls: 'btn secondary', text: UI_STRINGS.playElse, attrs: { type: 'button' }, on: { click: function () { resetRun(); renderSelect(null); } } })
     ])
   ]);
+  PF.real = { profile: profile, totals: run.totals, root: root, card: card, radar: radar, radarBox: radarBox, week: week, all: all };
+  PF.whatIf = null;
+
+  applyDeepTheme(charId);
+  if (still) {
+    show('profile', root);
+    cue('profile');
+    return;
+  }
+  radar.classList.add('pre');
   show('profile', root);
+  const t0 = performance.now();
+  pfAnim(card, [
+    { transform: 'rotateY(-200deg) scale(0.82)', opacity: 0 },
+    { opacity: 1, offset: 0.35 },
+    { transform: 'rotateY(0deg) scale(1)', opacity: 1 }
+  ], { duration: 700, delay: 120, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fill: 'backwards' });
+  pfAt(560, function () { typeName(nameA, nameB, profile.name); });
+  pfAt(820, function () { cue('profile'); });
+  const startRadar = function () {
+    if (PF.io) { PF.io.disconnect(); PF.io = null; }
+    pfAt(Math.max(0, 900 - (performance.now() - t0)), function () { radarDrawIn(radar); });
+  };
+  if (window.IntersectionObserver) {
+    PF.io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) startRadar();
+    }, { threshold: 0.35 });
+    PF.io.observe(radar);
+  } else startRadar();
 }
 
 function renderProblems(problems) {
