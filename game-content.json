@@ -655,6 +655,8 @@
     "aiTabTooltip": "Still open.",
     "soundOn": "Sound: on",
     "soundOff": "Sound: off",
+    "soundTurnOn": "Turn sound on",
+    "soundTurnOff": "Turn sound off",
     "holdHint": "Hold to choose",
     "allProfilesHeading": "Every profile you could have gotten",
     "youBadge": "You",
@@ -675,7 +677,8 @@
     "copyFailed": "Couldn't copy",
     "shareUrl": "ai-world-game.vercel.app",
     "shareTemplate": "{title} · {name} · {profile} · {letters} · {url}",
-    "messageNow": "now"
+    "messageNow": "now",
+    "meterChip": "+{n} {pole}"
   },
   "themes": {
     "title": {

@@ -71,7 +71,7 @@ New interface labels, all in `ui` (index.html embedded JSON and game-content.jso
 - `whatIfHint`: "Pick a day to see how a different choice would have read"
 - `whatIfPick`: "Swap to {letter}"
 - `whatIfBanner`: "What if"
-- `backToReal`: "Back to what happened"
+- `backToReal`: "Back to my real result" (the user's wording)
 - `foundStamp`: "Found"
 - `foundCount`: "{n} of {total} found"
 - `copyResult`: "Copy my result"
@@ -80,3 +80,5 @@ New interface labels, all in `ui` (index.html embedded JSON and game-content.jso
 - `shareUrl`: "ai-world-game.vercel.app"
 - `shareTemplate`: "{title} · {name} · {profile} · {letters} · {url}"
 - `messageNow`: "now" (timestamp on the text-message twist bubble, added in step 3)
+- `meterChip`: "+{n} {pole}" (the chip that floats to a meter in the consequence reveal, e.g. "+2 Make it yours"; {pole} is the existing axis pole name the choice leaned toward, {n} the size of the move)
+- `soundTurnOn`: "Turn sound on" and `soundTurnOff`: "Turn sound off" (the sound button's accessible name, which says what pressing it will do; the visible "Sound: on" / "Sound: off" text is unchanged)

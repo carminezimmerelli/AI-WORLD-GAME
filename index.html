@@ -114,10 +114,11 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) { .opt { transform: none !important; } }
 
 /* Scenario stage: portrait panel on the left, text panel on the right */
-body[data-screen="scenario"] #mainwrap { max-width: 1080px; }
+body[data-screen="scenario"] #mainwrap, body[data-screen="consequence"] #mainwrap { max-width: 1080px; }
 .sc { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; }
 .pp { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 12px; }
-.pp-art { height: 320px; border-radius: 16px; background: var(--bg2); display: flex; justify-content: center; align-items: flex-end; overflow: hidden; }
+.pp-art { position: relative; height: 320px; border-radius: 16px; background: var(--bg2); display: flex; justify-content: center; align-items: flex-end; overflow: hidden; }
+.pp-ghost { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); pointer-events: none; }
 .chip { margin: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-size: 14px; line-height: 1.35; }
 .chip-time { display: block; font-weight: 700; }
 .chip-place { display: block; color: var(--muted); }
@@ -179,23 +180,44 @@ body[data-screen="scenario"] #mainwrap { max-width: 1080px; }
 @media (max-width: 899px) { .bd { inset: -12px -10px; } }
 @media (prefers-reduced-motion: reduce) { .bd-l { transform: none !important; will-change: auto; } }
 
-/* Consequence */
-.chosen { border: 2px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin-bottom: 18px; background: var(--card); display: grid; grid-template-columns: 2rem 1fr; gap: 8px; }
-.chosen .letter { font-weight: 700; color: var(--accent); }
-.chosen p { margin: 0; }
-.extra { font-style: italic; }
+/* Consequence: the chosen card flies to the middle and flips to show what it gained and cost */
+.rv { max-width: 560px; margin: 10px auto 0; perspective: 1100px; }
+.rv-card { display: grid; transform-style: preserve-3d; }
+.rv-card.flipped { transform: rotateY(180deg); }
+.rv-face { grid-area: 1 / 1; min-width: 0; border: 2px solid var(--accent); border-radius: 12px; background: var(--card); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.rv-front { align-self: start; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 14px 16px; }
+.rv-back { transform: rotateY(180deg); padding: 16px 18px 6px; }
+.rv.flat .rv-card, .rv.flat .rv-back { transform: none; }
+.rv.flat .rv-front { display: none; }
+.rv-pick { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 8px; font-size: 16px; line-height: 1.45; color: var(--muted); }
+.rv-pick b { color: var(--text); }
+.rv-gain, .rv-cost { padding: 10px 14px; border-radius: 8px; }
+.rv-gain { border: 2px solid var(--accent); background: var(--accent-tint); box-shadow: 0 0 18px -4px var(--accent); }
+.rv-cost { border: 2px solid var(--line); background: color-mix(in srgb, var(--bg) 82%, black); }
+.rv-extra { margin: 4px 0 14px; }
+.rv-wait { visibility: hidden; }
+.m-delta { display: flex; justify-content: flex-start; min-height: 26px; margin-top: 4px; }
+.m-delta.pos { justify-content: flex-end; }
+.m-chip { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; line-height: 1.6; white-space: nowrap; }
+.m-delta .m-chip { opacity: 0; }
+.m-delta .m-chip.on { opacity: 1; }
+.m-fly { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; }
 
-/* Meters */
+/* Meters: the fill is half the track wide, anchored at the middle, and scaled (negative scale points left) */
 .meters { margin: 24px 0 8px; }
 .meter { margin: 0 0 18px; }
 .meter-labels { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; line-height: 1.3; margin-bottom: 4px; }
 .meter-labels span:last-child { text-align: right; }
 .track { position: relative; height: 16px; background: color-mix(in srgb, var(--ink) 16%, var(--bg)); border-radius: 8px; overflow: hidden; }
 .track::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--text); opacity: 0.55; }
-.fill { position: absolute; top: 0; bottom: 0; left: 50%; width: 0; background: var(--accent); }
+.fill { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; background: var(--accent); transform-origin: left center; transform: scaleX(0); }
 @media (prefers-reduced-motion: no-preference) {
-  .fill { transition: left 0.2s ease, width 0.2s ease; }
+  .fill { transition: transform 0.2s ease; }
+  .meters.spring .fill { transition: transform 650ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .meter.pulse .track { animation: m-pulse 480ms ease-out; }
 }
+.meters.now .fill { transition: none; }
+@keyframes m-pulse { 0%, 100% { transform: scaleY(1); } 35% { transform: scaleY(1.5); } }
 
 /* Profile */
 .concept { font-size: 1.1rem; }
@@ -214,6 +236,7 @@ body[data-screen="scenario"] #mainwrap { max-width: 1080px; }
 #backdrop, #fx { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 #backdrop { background: linear-gradient(165deg, var(--bg), color-mix(in srgb, var(--bg2) 60%, var(--bg))); overflow: hidden; }
 #fx { width: 100%; height: 100%; }
+#fx.burst { z-index: 5; }
 #art-title { position: absolute; inset: 0; opacity: 0; transition: opacity 450ms ease; }
 body[data-screen="title"] #art-title { opacity: 1; }
 #art-title svg { position: absolute; left: 0; width: 100%; overflow: visible; }
@@ -387,6 +410,7 @@ body[data-screen="title"] .tabs { animation: bob 6s ease-in-out infinite; }
 <header id="tabstrip"></header>
 <div id="banner-slot"></div>
 <div class="wrap" id="mainwrap"><main id="app"></main></div>
+<p id="live" class="sr-only" aria-live="polite"></p>
 
 <script type="application/json" id="game-content">{
   "meta": {
@@ -1045,6 +1069,8 @@ body[data-screen="title"] .tabs { animation: bob 6s ease-in-out infinite; }
     "aiTabTooltip": "Still open.",
     "soundOn": "Sound: on",
     "soundOff": "Sound: off",
+    "soundTurnOn": "Turn sound on",
+    "soundTurnOff": "Turn sound off",
     "holdHint": "Hold to choose",
     "allProfilesHeading": "Every profile you could have gotten",
     "youBadge": "You",
@@ -1065,7 +1091,8 @@ body[data-screen="title"] .tabs { animation: bob 6s ease-in-out infinite; }
     "copyFailed": "Couldn't copy",
     "shareUrl": "ai-world-game.vercel.app",
     "shareTemplate": "{title} · {name} · {profile} · {letters} · {url}",
-    "messageNow": "now"
+    "messageNow": "now",
+    "meterChip": "+{n} {pole}"
   },
   "themes": {
     "title": {
@@ -1391,7 +1418,7 @@ function validateContent(c) {
     if (!isObj(c.themes) || !isObj(c.themes.title) || !okv(c.themes.title[k])) add('problemTheme', { what: 'title.' + k });
   });
   if (!isObj(c.ui)) add('problemMissing', { what: 'ui' });
-  else ['aiTabLabel', 'aiTabTooltip', 'soundOn', 'soundOff', 'holdHint', 'allProfilesHeading', 'youBadge', 'yourWeekHeading'].concat(['pressureLabel', 'skipHint', 'holdConfirmHint', 'liveConsequence', 'radarLabel', 'whatIfHint', 'whatIfPick', 'whatIfBanner', 'backToReal', 'foundStamp', 'foundCount', 'copyResult', 'copied', 'copyFailed', 'shareUrl', 'shareTemplate', 'messageNow']).forEach(function (k) {
+  else ['aiTabLabel', 'aiTabTooltip', 'soundOn', 'soundOff', 'holdHint', 'allProfilesHeading', 'youBadge', 'yourWeekHeading'].concat(['pressureLabel', 'skipHint', 'holdConfirmHint', 'liveConsequence', 'radarLabel', 'whatIfHint', 'whatIfPick', 'whatIfBanner', 'backToReal', 'foundStamp', 'foundCount', 'copyResult', 'copied', 'copyFailed', 'shareUrl', 'shareTemplate', 'messageNow', 'meterChip', 'soundTurnOn', 'soundTurnOff']).forEach(function (k) {
     if (!isStr(c.ui[k])) add('problemMissing', { what: 'ui.' + k });
   });
   c.characters.forEach(function (ch) {
@@ -1536,10 +1563,65 @@ function clearBanner() { document.getElementById('banner-slot').replaceChildren(
 
 /* ---------- Tab strip ---------- */
 const strip = { tabs: [], tip: null, tipTimer: 0, sound: null };
-let soundOn = false; // kept in memory only; the audio itself arrives in a later phase
+let soundOn = false; // off by default, kept in memory only
 
 function updateSoundLabel() {
   strip.sound.textContent = soundOn ? content.ui.soundOn : content.ui.soundOff;
+  strip.sound.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+  strip.sound.setAttribute('aria-label', soundOn ? content.ui.soundTurnOff : content.ui.soundTurnOn);
+}
+
+/* ---------- Sound: Web Audio synthesis only, created lazily on a user gesture ---------- */
+const Snd = { ctx: null, last: 0 };
+function sndCtx() { // only ever called from a gesture handler or while sound is on (after a gesture)
+  if (!Snd.ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { Snd.ctx = new AC(); } catch (e) { return null; }
+  }
+  if (Snd.ctx.state === 'suspended') { try { Snd.ctx.resume(); } catch (e) {} }
+  return Snd.ctx;
+}
+function tone(c, type, f0, f1, t0, dur, vol) {
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(f0, t0);
+  if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol, t0 + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t0); o.stop(t0 + dur + 0.02);
+}
+function swishNoise(c, t0, dur, vol) {
+  const n = Math.max(1, Math.floor(c.sampleRate * dur)), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  src.buffer = buf; f.type = 'bandpass'; f.Q.value = 0.8;
+  f.frequency.setValueAtTime(600, t0); f.frequency.exponentialRampToValueAtTime(3200, t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol, t0 + dur * 0.4);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  src.connect(f); f.connect(g); g.connect(c.destination);
+  src.start(t0);
+}
+function sound(name) { // 'tick', 'thump', 'swish', 'chime'; does nothing while the toggle is off
+  if (!soundOn) return;
+  const c = sndCtx();
+  if (!c) return;
+  const t = c.currentTime + 0.005;
+  if (name === 'tick') {
+    if (t - Snd.last < 0.06) return;
+    Snd.last = t;
+    tone(c, 'square', 1800, 1200, t, 0.03, 0.04);
+  } else if (name === 'thump') {
+    tone(c, 'sine', 150, 45, t, 0.22, 0.35);
+  } else if (name === 'swish') {
+    swishNoise(c, t, 0.32, 0.18);
+  } else if (name === 'chime') {
+    tone(c, 'sine', 659.25, 659.25, t, 0.5, 0.16);
+    tone(c, 'sine', 987.77, 987.77, t + 0.16, 0.8, 0.16);
+  }
 }
 function buildStrip() {
   const host = document.getElementById('tabstrip');
@@ -1561,7 +1643,7 @@ function buildStrip() {
   });
   strip.sound = el('button', {
     cls: 'sound-btn', attrs: { type: 'button' },
-    on: { click: function () { soundOn = !soundOn; updateSoundLabel(); } }
+    on: { click: function () { soundOn = !soundOn; updateSoundLabel(); if (soundOn) sndCtx(); } }
   });
   updateSoundLabel();
   host.replaceChildren(group, el('div', { cls: 'tab-ai-wrap' }, [ai, tip]), strip.sound);
@@ -1956,11 +2038,9 @@ reduceMotion.addEventListener('change', function () {
 /* ---------- Meters ---------- */
 function setFill(fill, v) {
   const clamped = Math.max(-10, Math.min(10, v));
-  const pct = Math.abs(clamped) / 10 * 50;
-  fill.style.width = pct + '%';
-  fill.style.left = (clamped >= 0 ? 50 : 50 - pct) + '%';
+  fill.style.transform = 'scaleX(' + (clamped / 10) + ')';
 }
-function buildMeters(from, to) {
+function buildMeters(from, to, manual) { // manual: the caller moves the fills itself (consequence reveal)
   const wrap = el('div', { cls: 'meters' });
   const pending = [];
   content.axes.forEach(function (a) {
@@ -1975,6 +2055,7 @@ function buildMeters(from, to) {
       el('div', { cls: 'track', attrs: { 'aria-hidden': 'true' } }, [fill])
     ]));
   });
+  if (manual) { wrap.pending = pending; return wrap; }
   requestAnimationFrame(function () {
     requestAnimationFrame(function () { pending.forEach(function (p) { setFill(p[0], p[1]); }); });
   });
@@ -2534,6 +2615,7 @@ function armCard(idx) {
   HOLD.armedIdx = idx; HOLD.armedAt = performance.now();
   c.arm.textContent = content.ui.holdConfirmHint;
   c.node.classList.add('armed');
+  announce(content.ui.holdConfirmHint);
   HOLD.armTimer = setTimeout(function () { HOLD.armTimer = 0; if (HOLD.armedIdx === idx) disarm(); }, ARM_MS);
 }
 function confirmChoice(idx) {
@@ -2592,6 +2674,7 @@ function buildOptionCard(o, idx, hintId) {
     arm
   ]);
   HOLD.cards[idx] = { node: node, rr: rr, rl: rl, arm: arm };
+  node.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') sound('tick'); });
   node.addEventListener('pointerdown', function (e) { // records the start only
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     pressStart(idx, 'pointer', e.pointerId);
@@ -2781,27 +2864,312 @@ function chooseOption(idx) {
   renderConsequence(opt, prev);
 }
 
+/* ---------- Live region: one polite announcer for the whole game ---------- */
+const LIVE = { timer: 0 };
+function announce(text) {
+  const n = document.getElementById('live');
+  if (!n) return;
+  if (LIVE.timer) clearTimeout(LIVE.timer);
+  n.textContent = ''; // cleared first, so the same words twice are still read out
+  LIVE.timer = setTimeout(function () { LIVE.timer = 0; n.textContent = text; }, 60);
+}
+
+/* ---------- Consequence reveal ----------
+   Plays in place on the scenario stage: the other cards fade, the chosen card flies to the middle of the
+   text panel and flips to show what it gained and cost, the portrait crossfades to its mood, then a chip
+   ("+2 Make it yours") floats to each moved meter, which springs and pulses once. About 2.8s in all; the
+   Next button shows at 1.9s. A click, Enter or Space skips to the end. Reduced motion: 150ms fades only.
+   Every step is idempotent, so skipping just runs the rest with no animation. */
+const RV = { token: 0, timers: [], anims: [], done: true, finish: null };
+/* Particle burst: reuses the #fx canvas (the title dust is off on this screen), lifted above the page while it plays.
+   At most 140 particles, themed by themes[id].particles (ink / turf / sparks / paper), driven by one Loop task. */
+const burst = { list: [], on: false };
+function burstStop() {
+  if (!burst.on) return;
+  burst.list = []; burst.on = false;
+  Loop.tasks.delete(burstTask);
+  if (fx.ctx) { fx.ctx.setTransform(1, 0, 0, 1, 0, 0); fx.ctx.clearRect(0, 0, fx.canvas.width, fx.canvas.height); }
+  if (fx.canvas) fx.canvas.classList.remove('burst');
+}
+function burstTask(dt) {
+  const ctx = fx.ctx;
+  ctx.setTransform(fx.dpr, 0, 0, fx.dpr, 0, 0);
+  ctx.clearRect(0, 0, fx.w, fx.h);
+  let alive = 0;
+  burst.list.forEach(function (q) {
+    q.age += dt;
+    if (q.age >= q.life) return;
+    alive += 1;
+    q.vy += q.g * dt;
+    q.vx *= 1 - q.drag * dt; q.vy *= 1 - q.drag * dt;
+    q.x += q.vx * dt; q.y += q.vy * dt; q.rot += q.spin * dt;
+    const k = q.age / q.life;
+    ctx.globalAlpha = Math.max(0, k < 0.6 ? 1 : (1 - k) / 0.4);
+    ctx.fillStyle = q.color; ctx.strokeStyle = q.color;
+    if (q.kind === 'ink') {
+      ctx.beginPath(); ctx.arc(q.x, q.y, q.s * (1 - 0.5 * k), 0, 6.2832); ctx.fill();
+    } else if (q.kind === 'sparks') {
+      const sp = Math.sqrt(q.vx * q.vx + q.vy * q.vy) || 1;
+      ctx.lineWidth = q.s * (1 - 0.6 * k);
+      ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - q.vx / sp * q.s * 5, q.y - q.vy / sp * q.s * 5); ctx.stroke();
+    } else { // turf blades and paper scraps: small tumbling rectangles (paper also turns over as it falls)
+      ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot);
+      if (q.kind === 'paper') ctx.scale(1, Math.cos(q.age * 5 + q.rot));
+      ctx.fillRect(-q.s, -q.s * (q.kind === 'turf' ? 0.25 : 0.7), q.s * 2, q.s * (q.kind === 'turf' ? 0.5 : 1.4));
+      ctx.restore();
+    }
+  });
+  ctx.globalAlpha = 1;
+  if (!alive) { burstStop(); return false; }
+}
+function burstFrom(node) {
+  if (!fx.ctx || reduceMotion.matches || !node || !state.run) return;
+  const r = node.getBoundingClientRect();
+  if (!r.width) return;
+  burstStop();
+  const t = content.themes[state.run.ch.id];
+  const kind = ['ink', 'turf', 'sparks', 'paper'].indexOf(t.particles) >= 0 ? t.particles : 'ink';
+  const colors = kind === 'sparks' ? [t.accent, t.accent2, t.accent2, '#FFE9B8']
+    : kind === 'paper' ? [t.accent2, t.ink, t.accent, t.accent2] : [t.accent, t.accent2, t.ink];
+  const rnd = seeded((Date.now() ^ state.run.i * 7919) >>> 0);
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < 140; i++) {
+    const a = rnd() * 6.2832, up = kind === 'turf' || kind === 'paper';
+    const v = (kind === 'sparks' ? 260 + rnd() * 460 : 120 + rnd() * 380) * (0.4 + 0.6 * rnd());
+    burst.list.push({
+      kind: kind, x: cx + Math.cos(a) * r.width * 0.25 * rnd(), y: cy + Math.sin(a) * r.height * 0.25 * rnd(),
+      vx: Math.cos(a) * v, vy: Math.sin(a) * v - (up ? 160 * rnd() : 0),
+      g: kind === 'turf' ? 620 : kind === 'sparks' ? 380 : kind === 'paper' ? 90 : 300,
+      drag: kind === 'paper' ? 1.8 : kind === 'sparks' ? 0.9 : 1.2,
+      s: kind === 'sparks' ? 1 + rnd() * 1.6 : kind === 'ink' ? 2 + rnd() * 4 : 3 + rnd() * 4,
+      rot: rnd() * 6.28, spin: (rnd() - 0.5) * 12, age: 0, life: 1.0 + rnd() * 0.9,
+      color: colors[Math.floor(rnd() * colors.length)]
+    });
+  }
+  burst.on = true;
+  fx.canvas.classList.add('burst');
+  Loop.add(burstTask);
+}
+function cue(name, node) { // hook for the particle burst and the sounds ('confirm', 'flip', 'profile')
+  if (name === 'confirm') sound('thump');
+  else if (name === 'flip') { sound('swish'); burstFrom(node); }
+  else if (name === 'profile') sound('chime'); // step 7 calls cue('profile') on the profile reveal
+}
+function rvStop() {
+  burstStop();
+  RV.token += 1;
+  RV.timers.forEach(clearTimeout); RV.timers = [];
+  RV.anims.forEach(function (a) { a.cancel(); }); RV.anims = [];
+}
+function rvAt(ms, fn) {
+  const t = RV.token;
+  RV.timers.push(setTimeout(function () { if (t === RV.token && state.screen === 'consequence') fn(); }, ms));
+}
+function rvAnim(node, frames, opts) {
+  const a = node.animate(frames, opts);
+  RV.anims.push(a);
+  return a;
+}
+function rvSkip() { if (!RV.done && RV.finish) RV.finish(); }
+function rvT(x, y) { return 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; }
+
 function renderConsequence(opt, prev) {
   const run = state.run;
+  const ui = content.ui;
+  const choice = run.choices[run.choices.length - 1];
   const extra = opt.extra && opt.extra[run.ch.id];
-  const kids = [
-    el('div', { cls: 'chosen', attrs: { tabindex: '-1', 'data-focus': '' } }, [
-      el('span', { cls: 'letter', text: run.choices[run.choices.length - 1].letter }),
-      el('p', { text: opt.text })
+  const still = reduceMotion.matches || !Element.prototype.animate;
+  rvStop();
+  if (state.typing) state.typing.cancel();
+  const sec = $app.querySelector('.screen.sc:not(.leave)');
+  const tp = sec && sec.querySelector('.tp');
+  const card = tp && tp.querySelector('.opt[data-idx="' + choice.idx + '"]');
+
+  /* the card: the front looks like the chosen option, the back carries the consequence */
+  const inner = el('div', { cls: 'rv-card' }, [
+    el('div', { cls: 'rv-face rv-front', attrs: { 'aria-hidden': 'true' } }, [
+      el('span', { cls: 'opt-badge' }, [el('span', { text: choice.letter })]),
+      el('span', { cls: 'opt-text', text: opt.text })
     ]),
-    labeled(UI_STRINGS.gained, opt.gained),
-    labeled(UI_STRINGS.cost, opt.cost)
-  ];
-  if (extra) kids.push(el('p', { cls: 'extra', text: extra }));
-  kids.push(buildMeters(prev, run.totals));
-  kids.push(el('div', { cls: 'actions' }, [
+    el('div', { cls: 'rv-face rv-back' }, [
+      el('p', { cls: 'rv-pick' }, [el('b', { text: choice.letter }), el('span', { text: opt.text })]),
+      labeled(UI_STRINGS.gained, opt.gained, 'rv-gain'),
+      labeled(UI_STRINGS.cost, opt.cost, 'rv-cost'),
+      extra ? el('p', { cls: 'rv-extra tw-margin-note' }, [el('span', { cls: 'hl', text: extra })]) : null
+    ])
+  ]);
+  const rv = el('div', { cls: 'rv' + (still ? ' flat' : ''), attrs: { tabindex: '-1', 'data-focus': '' } }, [inner]);
+
+  /* meters start at the old totals; each moved one gets a chip slot under its track */
+  const meters = buildMeters(prev, run.totals, true);
+  meters.classList.add('spring', 'rv-wait');
+  const chips = [];
+  content.axes.forEach(function (a, i) {
+    const d = opt.deltas[a.id];
+    const row = el('div', { cls: 'm-delta' + (d > 0 ? ' pos' : ''), attrs: { 'aria-hidden': 'true' } });
+    meters.children[i].appendChild(row);
+    if (!d) return;
+    const chip = el('span', { cls: 'm-chip', text: fmt(ui.meterChip, { n: Math.abs(d), pole: d > 0 ? a.positive : a.negative }) });
+    row.appendChild(chip);
+    chips.push({ meter: meters.children[i], chip: chip, fill: meters.pending[i][0], to: meters.pending[i][1], landed: false, fly: null });
+  });
+  const actions = el('div', { cls: 'actions rv-wait' }, [
     el('button', { cls: 'btn', text: UI_STRINGS.next, attrs: { type: 'button' }, on: { click: next } })
-  ]));
-  show('consequence', el('section', {}, kids));
+  ]);
+
+  let host = tp, faded = [];
+  const ghosts = [];
+  let swapped = false, moodSet = false, skipArmed = false;
+  if (tp && card) {
+    state.screen = 'consequence';
+    document.body.setAttribute('data-screen', 'consequence');
+    updateStrip();
+    card.parentNode.setAttribute('inert', '');
+    faded = Array.prototype.filter.call(tp.children, function (n) { return !n.matches('.progress, h2, .bd'); });
+  } else { // no stage to play on (should not happen): show the end state on its own screen
+    host = el('div', { cls: 'tp' });
+    show('consequence', el('section', {}, [host]));
+  }
+  const zone = sec && tp ? sec : host.parentNode;
+  // A click skips ahead, but only one that starts after the reveal began (not the release of the hold).
+  zone.addEventListener('pointerdown', function () { if (state.screen === 'consequence') skipArmed = true; });
+  zone.addEventListener('click', function (e) {
+    if (!skipArmed || RV.done || (e.target.closest && e.target.closest('button'))) return;
+    rvSkip();
+  });
+
+  function swap(fast) {
+    if (swapped) return;
+    swapped = true;
+    const first = card && card.isConnected ? card.getBoundingClientRect() : null;
+    faded.forEach(function (n) { n.remove(); });
+    host.appendChild(rv); host.appendChild(meters); host.appendChild(actions);
+    rv.focus({ preventScroll: true });
+    announce(fmt(ui.liveConsequence, { letter: choice.letter, gained: opt.gained, cost: opt.cost }) + (extra ? ' ' + extra : ''));
+    let last = rv.getBoundingClientRect();
+    if (last.top < 0 || last.bottom > window.innerHeight) {
+      window.scrollBy(0, last.top - Math.max(12, (window.innerHeight - last.height) / 3));
+      last = rv.getBoundingClientRect();
+    }
+    if (fast || !first) return;
+    if (still) { rvAnim(rv, [{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease' }); return; }
+    const f = inner.firstChild.getBoundingClientRect(); // the front face: it lines up with the card it replaces
+    const s = Math.max(0.3, Math.min(1.5, first.width / f.width));
+    const ox = f.left - last.left + f.width / 2, oy = f.top - last.top + f.height / 2;
+    const dx = first.left + first.width / 2 - (f.left + f.width / 2);
+    const dy = first.top + first.height / 2 - (f.top + f.height / 2);
+    rvAnim(rv, [{ transform: rvT(dx, dy) + ' scale(' + s.toFixed(3) + ')' }, { transform: 'none' }],
+      { duration: 440, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+    rv.style.transformOrigin = ox.toFixed(1) + 'px ' + oy.toFixed(1) + 'px';
+  }
+  function mood(fast) {
+    if (moodSet) return;
+    moodSet = true;
+    const p = run.portrait;
+    const m = content.moods[choice.sid] && content.moods[choice.sid][opt.id];
+    if (!p || !m || !p.svg.isConnected || p.expression === m) return;
+    if (!fast) { // crossfade: a frozen copy of the old face fades out over the new one
+      const ghost = p.svg.cloneNode(true);
+      ghost.classList.add('pp-ghost');
+      p.svg.parentNode.appendChild(ghost);
+      ghosts.push(ghost);
+      rvAnim(ghost, [{ opacity: 1 }, { opacity: 0 }], { duration: still ? 150 : 450, easing: 'ease', fill: 'forwards' })
+        .onfinish = function () { ghost.remove(); };
+    }
+    p.setExpression(m);
+  }
+  function flip(fast) {
+    if (inner.classList.contains('flipped')) return;
+    inner.classList.add('flipped');
+    if (fast || still) return;
+    cue('flip', inner);
+    rvAnim(inner, [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(180deg)' }], { duration: 560, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' });
+  }
+  function showMeters(fast) {
+    if (!meters.classList.contains('rv-wait')) return;
+    meters.classList.remove('rv-wait');
+    if (fast) return;
+    rvAnim(meters, [{ opacity: 0 }, { opacity: 1 }], { duration: still ? 150 : 250, easing: 'ease' });
+    const r = actions.getBoundingClientRect(); // bring the meters and the Next button into view, keeping the card's top on screen
+    const down = Math.min(r.bottom - window.innerHeight + 16, rv.getBoundingClientRect().top - 8);
+    if (down > 0) window.scrollBy({ top: down, behavior: still ? 'auto' : 'smooth' });
+  }
+  function land(c, fast) {
+    if (c.landed) return;
+    c.landed = true;
+    if (c.fly) { c.fly.remove(); c.fly = null; }
+    c.chip.classList.add('on');
+    setFill(c.fill, c.to);
+    if (fast) return;
+    if (still) { rvAnim(c.chip, [{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease' }); return; }
+    c.meter.classList.remove('pulse');
+    void c.meter.offsetWidth; // restart the pulse
+    c.meter.classList.add('pulse');
+  }
+  function launch(c) { // the chip floats from the card down to its slot under the meter
+    if (c.landed) return;
+    const hr = host.getBoundingClientRect(), from = inner.getBoundingClientRect(), to = c.chip.getBoundingClientRect();
+    const fly = el('span', { cls: 'm-chip m-fly', text: c.chip.textContent, attrs: { 'aria-hidden': 'true' } });
+    host.appendChild(fly);
+    c.fly = fly;
+    const x0 = from.left + from.width / 2 - to.width / 2 - hr.left, y0 = from.top + from.height * 0.55 - hr.top;
+    const x1 = to.left - hr.left, y1 = to.top - hr.top;
+    const tok = RV.token;
+    rvAnim(fly, [
+      { transform: rvT(x0, y0) + ' scale(0.6)', opacity: 0 },
+      { transform: rvT(x0, y0 - 16) + ' scale(1.08)', opacity: 1, offset: 0.25 },
+      { transform: rvT(x1, y1) + ' scale(1)', opacity: 1 }
+    ], { duration: 520, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', fill: 'forwards' })
+      .onfinish = function () { if (tok === RV.token) land(c, false); };
+  }
+  function showActions(fast) {
+    if (!actions.classList.contains('rv-wait')) return;
+    actions.classList.remove('rv-wait');
+    if (!fast) rvAnim(actions, [{ opacity: 0 }, { opacity: 1 }], { duration: still ? 150 : 250, easing: 'ease' });
+  }
+  function end() { // the end state; safe to call at any point
+    rvStop();
+    swap(true); mood(true); flip(true);
+    rv.classList.add('flat');
+    ghosts.forEach(function (g) { g.remove(); });
+    chips.forEach(function (c) { if (c.fly) { c.fly.remove(); c.fly = null; } });
+    meters.classList.add('now');
+    showMeters(true);
+    chips.forEach(function (c) { land(c, true); });
+    showActions(true);
+    RV.done = true; RV.finish = null;
+  }
+  RV.done = false; RV.finish = end;
+
+  if (!faded.length) { end(); return; }
+  if (still) {
+    sound('thump');
+    faded.forEach(function (n) { n.style.opacity = '0'; rvAnim(n, [{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease' }); });
+    rvAt(150, function () {
+      swap(false); mood(false); flip(true);
+      showMeters(false);
+      chips.forEach(function (c) { land(c, false); });
+      showActions(false);
+    });
+    rvAt(320, end);
+    return;
+  }
+  cue('confirm', card);
+  const fadeOut = faded.filter(function (n) { return n !== card.parentNode; })
+    .concat(Array.prototype.filter.call(card.parentNode.children, function (n) { return n !== card; }));
+  fadeOut.forEach(function (n) { n.style.opacity = '0'; rvAnim(n, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease' }); });
+  rvAt(220, function () { swap(false); });
+  rvAt(660, function () { flip(false); mood(false); });
+  rvAt(1220, function () { showMeters(false); });
+  chips.forEach(function (c, i) { rvAt(1300 + i * 140, function () { launch(c); }); });
+  rvAt(1900, function () { showActions(false); });
+  rvAt(chips.length ? 1300 + (chips.length - 1) * 140 + 520 + 700 : 2150, end);
 }
 
 function next() {
   if (state.screen !== 'consequence') return;
+  rvStop();
+  RV.done = true; RV.finish = null;
   const run = state.run;
   if (run.i + 1 < run.scenarios.length) { run.i += 1; renderScenario(); }
   else renderProfile();
@@ -2855,6 +3223,7 @@ document.addEventListener('keydown', function (e) {
   }
   if (state.screen === 'scenario') { holdKeyDown(e); return; } // hold to choose (handles e.repeat itself)
   if (e.repeat) return;
+  if (state.screen === 'consequence' && !RV.done && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); rvSkip(); return; }
   if (state.screen === 'consequence' && e.key === 'Enter') {
     const a = document.activeElement;
     if (!a || a.tagName !== 'BUTTON') { e.preventDefault(); next(); }
