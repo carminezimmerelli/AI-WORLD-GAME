@@ -1556,7 +1556,10 @@ const Loop = {
   tick: function (now) {
     const dt = Math.min(0.05, (now - Loop.last) / 1000);
     Loop.last = now;
-    Loop.tasks.forEach(function (fn) { if (fn(dt, now) === false) Loop.tasks.delete(fn); });
+    Loop.tasks.forEach(function (fn) {
+      try { if (fn(dt, now) === false) Loop.tasks.delete(fn); }
+      catch (e) { console.error(e); Loop.tasks.delete(fn); } // one throwing task is dropped; it must not stop the others or the loop
+    });
     Loop.id = Loop.tasks.size ? requestAnimationFrame(Loop.tick) : 0;
   }
 };
@@ -2808,13 +2811,27 @@ function parseClock(text) {
   const pm = m[5].toLowerCase() === 'pm';
   return { pre: m[1], gap: m[4], am: m[5].charAt(0), tail: m[6], pm: pm, mins: ((h % 12) + (pm ? 12 : 0)) * 60 + min };
 }
+const CLOCK_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const CLOCK_FULL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+function shiftDay(pre, days) { // 'Wed · ' + 1 day -> 'Thu · ' (short or full day names, same casing style)
+  if (!days) return pre;
+  return pre.replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(day|sday|nesday|rsday|urday)?\b/i, function (w) {
+    const i = CLOCK_DAYS.findIndex(function (d) { return w.slice(0, 3).toLowerCase() === d.toLowerCase(); });
+    const j = (((i + days) % 7) + 7) % 7;
+    let out = w.length > 3 ? CLOCK_FULL[j] : CLOCK_DAYS[j];
+    if (w === w.toUpperCase()) out = out.toUpperCase();
+    else if (w === w.toLowerCase()) out = out.toLowerCase();
+    return out;
+  });
+}
 function formatClock(c, mins) {
+  const days = Math.floor(mins / 1440); // whole days past the starting day (the label advances at midnight)
   const t = ((mins % 1440) + 1440) % 1440;
   const h24 = Math.floor(t / 60), mm = t % 60;
   const h = h24 % 12 === 0 ? 12 : h24 % 12;
   const upper = c.am === 'A' || c.am === 'P';
   const suffix = (h24 >= 12 ? 'p' : 'a') + 'm';
-  return c.pre + h + ':' + (mm < 10 ? '0' : '') + mm + c.gap + (upper ? suffix.toUpperCase() : suffix) + c.tail;
+  return shiftDay(c.pre, days) + h + ':' + (mm < 10 ? '0' : '') + mm + c.gap + (upper ? suffix.toUpperCase() : suffix) + c.tail;
 }
 function startClock(node, original, pct, a11yHost) {
   const my = ++CLOCK.token;
@@ -3145,11 +3162,10 @@ function renderConsequence(opt, prev) {
   function showMeters(fast) {
     if (!meters.classList.contains('rv-wait')) return;
     meters.classList.remove('rv-wait');
-    if (fast) return;
-    rvAnim(meters, [{ opacity: 0 }, { opacity: 1 }], { duration: still ? 150 : 250, easing: 'ease' });
-    const r = actions.getBoundingClientRect(); // bring the meters and the Next button into view, keeping the card's top on screen
-    const down = Math.min(r.bottom - window.innerHeight + 16, rv.getBoundingClientRect().top - 8);
-    if (down > 0) window.scrollBy({ top: down, behavior: still ? 'auto' : 'smooth' });
+    if (!fast) rvAnim(meters, [{ opacity: 0 }, { opacity: 1 }], { duration: still ? 150 : 250, easing: 'ease' });
+    const r = actions.getBoundingClientRect(); // bring the meters and the Next button fully into view (a tall card may scroll its top off)
+    const down = r.bottom - window.innerHeight + 16;
+    if (down > 0) window.scrollBy({ top: down, behavior: (still || fast) ? 'auto' : 'smooth' });
   }
   function land(c, fast) {
     if (c.landed) return;
