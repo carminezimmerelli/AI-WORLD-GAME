@@ -57,3 +57,26 @@ Balance observation (not changed): Claire lands on The Bulletproof in about 31% 
 ## How to edit the game text later
 
 Open `index.html` in a text editor and edit the text inside the `<script type="application/json" id="game-content">` block (the large block of JSON near the top of the file). Keep it valid JSON: use double quotes around every string, and write any double quote inside a string as `\"`. Do not leave a trailing comma after the last item in a list or object. Save and reload the page in the browser. If you made a mistake, the page shows a list of the problems on screen instead of the game, and it tells you which scenario, character or option is affected. Button labels and other interface words ("What you gained:", "Your choices", and so on) are in the `UI_STRINGS` object at the top of the second `<script>` block.
+
+## v2 (Open Tab, Phases 4-7): in progress
+
+### New text for the team to review
+New interface labels, all in `ui` (index.html embedded JSON and game-content.json). Existing text is unchanged. Placeholders in braces are filled in by the game.
+
+- `pressureLabel`: "Pressure"
+- `skipHint`: "Click, Space or Enter to show all the text"
+- `holdConfirmHint`: "Press again to confirm"
+- `liveConsequence`: "You chose {letter}. What you gained: {gained} What it cost: {cost}"
+- `radarLabel`: "Where you leaned"
+- `whatIfHint`: "Pick a day to see how a different choice would have read"
+- `whatIfPick`: "Swap to {letter}"
+- `whatIfBanner`: "What if"
+- `backToReal`: "Back to what happened"
+- `foundStamp`: "Found"
+- `foundCount`: "{n} of {total} found"
+- `copyResult`: "Copy my result"
+- `copied`: "Copied!"
+- `copyFailed`: "Couldn't copy" (not in the original request, flagged as new)
+- `shareUrl`: "ai-world-game.vercel.app"
+- `shareTemplate`: "{title} · {name} · {profile} · {letters} · {url}"
+- `messageNow`: "now" (timestamp on the text-message twist bubble, added in step 3)

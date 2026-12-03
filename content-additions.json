@@ -1,0 +1,87 @@
+{
+  "_about": "v2 additions for Open Tab. DRAFT text written by Claude: the team rewrites any player-facing string here. Merge these fields into the existing content; never overwrite existing strings.",
+  "ui": {
+    "aiTabLabel": "✦ AI",
+    "aiTabTooltip": "Still open.",
+    "soundOn": "Sound: on",
+    "soundOff": "Sound: off",
+    "holdHint": "Hold to choose",
+    "allProfilesHeading": "Every profile you could have gotten",
+    "youBadge": "You",
+    "yourWeekHeading": "Your week"
+  },
+  "themes": {
+    "title": { "bg": "#0E1026", "bg2": "#2A1B4D", "accent": "#8C7CFF", "accent2": "#3FD0C9", "ink": "#F2F0FF", "particles": "dust" },
+    "inez": { "bg": "#F4EFE6", "bg2": "#DCD3C4", "accent": "#2E3A8C", "accent2": "#E4572E", "ink": "#1C1B22", "particles": "ink", "backdrop": "print-studio" },
+    "kendall": { "bg": "#0B1D3A", "bg2": "#123A2B", "accent": "#2BB673", "accent2": "#F2B33D", "ink": "#F5F7FA", "particles": "turf", "backdrop": "night-stadium" },
+    "danny": { "bg": "#23262B", "bg2": "#3A3F46", "accent": "#FF7A1A", "accent2": "#FFB347", "ink": "#F1F1EE", "particles": "sparks", "backdrop": "auto-shop" },
+    "claire": { "bg": "#FAF6EE", "bg2": "#E9DFCC", "accent": "#6B1E2E", "accent2": "#F7E35A", "ink": "#1E1B18", "particles": "paper", "backdrop": "library" }
+  },
+  "characters": {
+    "inez": {
+      "year": "5th year · BFA, Printmaking",
+      "quote": "I can carve it into linoleum. I can't put it in a paragraph.",
+      "details": ["A brayer roller crusted with blue ink", "A loan statement she hasn't opened", "A printout of the open letter she signed"],
+      "hud": { "label": "Days to graduation", "value": "171" },
+      "twistStyle": "stamp",
+      "portrait": "Early 20s, medium-brown skin, dark curly hair tied up under an ink-stained bandana, small gold hoops, denim apron smudged with indigo and vermilion ink, sleeves rolled."
+    },
+    "kendall": {
+      "year": "Sophomore · Communications",
+      "quote": "Apparently I write best at 70 miles an hour.",
+      "details": ["Two jerseys in one duffel", "A phone with a cracked corner", "A travel itinerary taped inside her planner"],
+      "hud": { "label": "Off-season", "value": "None" },
+      "twistStyle": "text-message",
+      "portrait": "19, light tan skin, high ponytail with an athletic headband, green-and-gold team quarter-zip, holding a phone with a cracked corner."
+    },
+    "danny": {
+      "year": "Sophomore · Undeclared",
+      "quote": "Tell me the number I need. I'll hit it. Exactly it.",
+      "details": ["A grade calculator open on his phone", "A shop shirt with his name on the patch", "A probation letter folded in his wallet"],
+      "hud": { "label": "GPA", "value": "1.94 / needs 2.00" },
+      "twistStyle": "work-order",
+      "portrait": "20, fair skin with freckles, short buzzed hair, navy work shirt with an oval name patch that reads Danny, a grease smudge on one cheek, tired eyes."
+    },
+    "claire": {
+      "year": "Junior · History, pre-law",
+      "quote": "Draft five is the first one I'd show anybody.",
+      "details": ["A color-coded spreadsheet of every grade", "A Writing Center name badge", "An LSAT prep book, three tabs in"],
+      "hud": { "label": "GPA", "value": "4.00" },
+      "twistStyle": "margin-note",
+      "portrait": "21, deep brown skin, braids gathered in a low bun, round glasses, oxblood cardigan over a collared shirt, Writing Center badge, a yellow highlighter tucked behind one ear."
+    }
+  },
+  "scenes": {
+    "post9": {
+      "time": "Tue · 10:40 PM",
+      "place": { "inez": "Print studio", "kendall": "Team bus, I-75 North", "danny": "Shop break room", "claire": "Library, third floor" }
+    },
+    "brainstorm": {
+      "time": "Sun · 11:15 PM",
+      "place": { "inez": "Her apartment, prints drying on the floor", "kendall": "Locker room, after practice", "danny": "His car, shop parking lot", "claire": "Library carrel 14" }
+    },
+    "jordan": {
+      "time": "Mon · 4:00 PM",
+      "place": { "inez": "Gallery, mid-install", "kendall": "Training room, ice bath", "danny": "Shop, between oil changes", "claire": "Writing Center, front desk" }
+    },
+    "flag": {
+      "time": "Tue · 11:30 PM",
+      "place": { "inez": "Studio, ink still wet", "kendall": "Hotel room, away game", "danny": "Dorm room", "claire": "Her desk, three highlighters out" }
+    },
+    "statement": { "time": "Wed · 2:00 AM", "place": { "inez": "Print studio, alone" } },
+    "email": { "time": "Wed · 9:20 PM", "place": { "kendall": "Dorm room, between film and lights out" } },
+    "plan": { "time": "Wed · 11:50 PM", "place": { "danny": "The shop, after close" } },
+    "walkin": { "time": "Wed · 3:10 PM", "place": { "claire": "Writing Center, table 4" } }
+  },
+  "moods": {
+    "_values": "neutral is the default while reading. After a choice the portrait switches to the option's mood: relieved, determined, uneasy, or tense.",
+    "post9": { "a": "relieved", "b": "determined", "c": "uneasy", "d": "tense" },
+    "brainstorm": { "a": "uneasy", "b": "determined", "c": "tense", "d": "uneasy" },
+    "jordan": { "a": "determined", "b": "uneasy", "c": "tense", "d": "tense" },
+    "flag": { "a": "determined", "b": "uneasy", "c": "tense", "d": "uneasy" },
+    "statement": { "a": "determined", "b": "uneasy", "c": "relieved", "d": "tense" },
+    "email": { "a": "uneasy", "b": "uneasy", "c": "determined", "d": "tense" },
+    "plan": { "a": "uneasy", "b": "determined", "c": "uneasy", "d": "relieved" },
+    "walkin": { "a": "uneasy", "b": "determined", "c": "uneasy", "d": "tense" }
+  }
+}

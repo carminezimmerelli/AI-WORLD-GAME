@@ -3,40 +3,40 @@
 Edit the text under each heading, then run HANDOFF-PROFILES.md in the terminal to put it into the game.
 
 - Keep each `## Name [id]` heading line exactly as it is. The id in brackets is how the build finds each profile.
-- Every profile below is a draft written by Claude. When your team rewrites one, change its `Status: DRAFT (Claude)` line to `Status: TEAM`. The build log records which is which, and that helps with your decision log.
+- The text below is the team's version from End_Profiles.pdf (Nov 30), copied word for word.
 - A blank line inside a profile starts a new paragraph in the game.
 
 ## The Author [author]
-Status: DRAFT (Claude)
+Status: TEAM
 
-You kept your own sentences. When a faster version was sitting right there, you mostly wrote the slower one, even when yours came out shorter, rougher, or late. You know what your writing sounds like, and you protected it. That cost you time, and a couple of times it probably cost you points, because whoever grades the paper never sees what you chose not to use. They only see what you turned in.
-
-## The Producer [producer]
-Status: DRAFT (Claude)
-
-You got it done. Posts went in on time, emails went out, and papers read cleanly. When a tool could close the gap between what you had and what was expected, you used it, which is how a lot of real work gets finished, in school and after. What you traded was ownership. A few things with your name on them this semester, you couldn't explain line by line, and the voice in them isn't quite yours.
+You stood by your own voice. Even with quicker alternatives readily available, you usually chose the longer, more demanding path—regardless of whether your draft ended up briefer, less polished, or delayed. Recognizing your authentic writing voice, you actively safeguarded it. That commitment required extra time and may have impacted your marks, as evaluators only see your final submission, never the convenient shortcuts you declined to take.
 
 ## The Open Book [openbook]
-Status: DRAFT (Claude)
+Status: TEAM
 
-You put things on the table. You disclosed, you emailed, you asked whoever was in charge, even when staying quiet was easier and nobody would have known. You were the one who said the awkward thing first. It didn't always go well. Being on record means being looked at, and a couple of times you handed someone else a decision about you that you could have kept for yourself.
+You kept everything in the open. You checked in, reached out, and consulted those in charge, even when keeping silent offered a simpler path and would have gone unnoticed. You took the lead in addressing the uncomfortable realities. That approach brought friction. Putting yourself out there brings eyes on you. Every so often, you handed over the reins to someone else even when you had other choices.
+
+## The Producer [producer]
+Status: TEAM
+
+You delivered. Tasks were submitted on schedule, messages were dispatched, and documents appeared polished. Whenever an instrument could bridge the distance between your present draft and requirements, you relied on it—a common strategy for completing practical work both academically and professionally. However, ownership was the compromise. A couple of submissions bearing your name this term could not be broken down sentence by sentence by you, and the phrasing within them does not fully reflect your voice.
 
 ## The Bulletproof [bulletproof]
-Status: DRAFT (Claude)
+Status: TEAM
 
-You kept the risk low. You smoothed over anything that could get flagged, didn't volunteer what nobody asked about, and left the gray areas gray. Nothing you did is likely to come back on you, and with this much riding on the semester, that's a reasonable thing to want. The cost is quieter. You never found out what would have happened if you'd said what you actually thought, and the problems you smoothed over are still there.
+You prioritized minimizing exposure to risk. Anything that might trigger concern was neatly smoothed over, unprompted details were kept to yourself, and ambiguity was left untouched. Given how much is on the line this term, taking steps to ensure nothing comes back to haunt you is an understandable choice. The trade-off, however, is more subtle: you remain unsure of what might have occurred had you spoken your mind, and the underlying issues you avoided addressing remain unresolved.
 
 ## The Triage [triage]
-Status: DRAFT (Claude)
+Status: TEAM
 
-You got through the week. Every decision went to whatever was on fire right then, and the fire kept moving, so you did too. Everything got turned in. The bill comes later: a reading you only know secondhand, a skill you didn't get to practice, a paper you'd rather not discuss in office hours. None of that shows up this week. Some of it shows up next week.
+You made it through the week by tackling whatever crisis flared up first, moving constantly as new emergencies arose. All your assignments were submitted on time, but the true cost remains hidden for now: course readings understood only secondhand, missed opportunities to build skills, and a draft you would rather avoid analyzing during office hours. While these trade-offs are invisible this week, their consequences will catch up with you soon.
 
 ## The Long Game [longgame]
-Status: DRAFT (Claude)
+Status: TEAM
 
-You kept picking the option that would teach you something, even when it cost sleep, a deadline, or a couple of points. Those costs were easy to feel. What you got back is harder to see and won't show up on a transcript anytime soon: the things you'll still be able to do when there's no tool open and nobody's grading. Whether that trade was worth it this particular week is a fair question. You made it anyway.
+You prioritized growth over immediate convenience, even when it cost you sleep, led to late submissions, or lowered your overall marks. The price you paid was instant and tangible, whereas the real gains, enduring capabilities that persist well beyond final grades and logged-off programs, are subtle and absent from any official academic record. You accepted that trade-off without guarantee of a quick reward this term.
 
 ## The Split [split]
-Status: DRAFT (Claude)
+Status: TEAM
 
-You didn't follow one rule. Sometimes you used AI and sometimes you closed the tab. Sometimes you went on record and sometimes you kept your head down. If that looks inconsistent, look at the stakes instead: your choices tracked who was reading, what was riding on it, and how much time you had. That's probably how most people actually decide. The risk is that without a line, it's hard to explain afterward why this time was different from the last.
+Rather than strictly adhering to a single rule, your strategy adapted to changing circumstances: at times relying on AI tools, and at other times choosing to work independently; occasionally speaking up publicly, and other times maintaining a low profile. Rather than demonstrating inconsistency, this approach reflected a direct response to context—taking into account who was evaluating the work, what consequences were at play, and the time available. While this pragmatic decision-making mirrors how many people navigate competing priorities, operating without a clear boundary can make it challenging to justify after the fact why a specific approach was taken in a given moment.
